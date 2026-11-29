@@ -445,6 +445,59 @@ HABILIDADES.Guerreiro = {
   }
 };
 
+HABILIDADES.Lutador = {
+  base: [
+    { nome: 'Punhos Treinados', nivel: 1, desc: 'Ataques desarmados e com Manopla usam Combate e causam Dado de Golpe + Força de dano de Impacto. Com Manopla ou Luvas Reforçadas, vale o maior dado e continuam os bônus do item; recebe +1 no acerto e dano. Crítico dos punhos é 20/2d. Após acertar na ação Padrão, faz um segundo ataque desarmado na ação bônus com -2 no acerto.', acao: 'Passiva', evo: 'Nível 10: os bônus sobem para +2 no ataque e +2 no dano.' },
+    { nome: 'Embalo', nivel: 1, desc: 'Contador de 0 até o máximo: 3 (1–3), 4 (5–9) ou 5 (10–16) e 6 (17–20). Ganha 1 por ataque desarmado que acerta, perde 2 no fim do turno sem acerto e zera ao fim do combate. Embalo ganha depois do ataque e só é gasto no ataque seguinte. Evolução no nível 4: começa com 1; nível 9: começa com 2.', acao: 'Passiva' },
+    { nome: 'Direto', nivel: 1, desc: 'Golpe: 1 Embalo. Causa +1 Dado de Golpe de dano de Impacto.', acao: 'Ação Livre' },
+    { nome: 'Cabeçada', nivel: 1, desc: 'Golpe: 1 Embalo. Causa +2 Dados de Golpe, mas você sofre 1 Dado de Golpe de dano sem redução.', acao: 'Ação Livre' },
+    { nome: 'Guarda de Ferro', nivel: 2, desc: 'Pode usar Bloquear sem arma ou escudo com os antebraços; a redução aumenta pelo seu Bônus de Classe. 1 vez por rodada, ao sofrer dano de ataque corpo a corpo e continuar de pé, ganha 1 Embalo.', acao: 'Reação' },
+    { nome: 'Pegada', nivel: 3, desc: 'Ação livre 1 vez por turno ao acertar ataque desarmado, custa 1 Embalo. Testa Atletismo com Aptidão contra Força do alvo, até 1 tamanho acima. Sucesso deixa o alvo Agarrado; você recebe +2 nos ataques desarmados contra ele e só mantém uma criatura. Se mover, ela vai junto e seu deslocamento cai pela metade.', acao: 'Ação Livre' },
+    { nome: 'Gancho', nivel: 3, desc: 'Golpe: 2 Embalo. Causa +1 Dado de Golpe. Constituição contra sua CD: falha perde a Reação até o início do próximo turno, sucesso só o dano.', acao: 'Ação Livre' },
+    { nome: 'Rasteira', nivel: 3, desc: 'Golpe: 2 Embalo. Reflexo contra sua CD. Falha deixa Caído; não afeta criatura maior que Grande.', acao: 'Ação Livre' },
+    { nome: 'Joelhada', nivel: 3, desc: 'Golpe: 3 Embalo. Causa +1 Dado de Golpe. Constituição contra sua CD: falha deixa Enfraquecido até o fim do próximo turno, sucesso só o dano.', acao: 'Ação Livre' },
+    { nome: 'Segundo Fôlego', nivel: 5, pe: 4, uso: '1 vez por descanso curto', desc: 'Ação bônus: recupera 3 Dados de Golpe + Vigor em PV. Evolui no nível 9 para 4 Dados de Golpe + Vigor e no nível 15 para 5 Dados de Golpe + Vigor; remove Cegueira, Surdez, Enfraquecido ou Desprevenido.', acao: 'Ação Bônus' },
+    { nome: 'Voadora', nivel: 7, desc: 'Golpe: 2 Embalo. Requer 4,5m movidos em linha reta na direção do alvo neste turno. Causa +2 Dados de Golpe e empurra o alvo 3m se for Médio ou menor; ao bater em obstáculo, perde a Reação até o início do próximo turno.', acao: 'Ação Livre' },
+    { nome: 'Rajada', nivel: 7, desc: 'Ao usar a ação Atacar com ataques desarmados, faz 1 ataque desarmado adicional sem penalidade. Somado à ação bônus, são 3 ataques por turno. Evolução nível 13: 2 ataques adicionais, totalizando 4 por turno.', acao: 'Passiva' },
+    { nome: 'Projeção', nivel: 9, pe: 8, desc: 'Ação padrão contra criatura Agarrada por você, alcance de arremesso 6m. Na falha de Reflexo contra sua CD sofre 4 Dados de Golpe + Força de dano de Impacto e fica Caída; sucesso sofre metade e continua em pé. Evolui no nível 17 para 6 Dados de Golpe + Força.', acao: 'Ação Padrão' },
+    { nome: 'Cotovelada Giratória', nivel: 12, desc: 'Golpe: 3 Embalo. Faz 1 ataque desarmado contra outro inimigo a até 1,5m do alvo. Esse ataque extra não gera Embalo nem aceita Golpe.', acao: 'Ação Livre' },
+    { nome: 'Torção', nivel: 12, desc: 'Golpe: 3 Embalo. Só contra criatura Agarrada por você. Causa +2 Dados de Golpe e ela não pode usar Reação ou ação bônus até o início do seu próximo turno, sem salvaguarda.', acao: 'Ação Livre' },
+    { nome: 'Combinação Perfeita', nivel: 12, pe: 10, uso: '1 vez por descanso curto', desc: 'Ação padrão: faz 3 ataques desarmados seguidos contra o mesmo alvo. Cada acerto aplica 1 Golpe conhecido à sua escolha, sem gastar Embalo; as condições do Golpe continuam valendo. Cada acerto gera Embalo normalmente e ainda permite a ação bônus do combate desarmado.', acao: 'Ação Padrão' },
+  ],
+  caminhos: {
+    'Ringue': {
+      proficiencias: 'Contra-golpes, esquiva e críticos',
+      habs: [
+        { nome: 'Contragolpe', nivel: 6, uso: '1 vez por rodada', desc: 'Reação declarada antes do resultado de ataque corpo a corpo contra você. Se o ataque errar, faça um ataque desarmado contra o atacante sem exigir +1 em Combate; se acertar, aplica gratuitamente 1 Golpe de custo 2 ou menos.', acao: 'Reação' },
+        { nome: 'Nocaute', nivel: 9, pe: 8, uso: '1 vez por combate', desc: 'Ataque desarmado. Se acertar, causa dano normal +3 Dados de Golpe e o alvo faz Constituição contra sua CD: falha fica Atordoado até o início do próximo turno; sucesso perde a Reação até esse momento. Contra Chefes, não Atordoa: remove Reação e ação bônus até o início do próximo turno.', acao: 'Ação Padrão' },
+        { nome: 'Jogo de Pernas', nivel: 13, desc: 'Recebe +2 em Esquivar. Ao esquivar com sucesso ou um ataque corpo a corpo errar você por 5+, ganha 1 Embalo e pode mover até 3m sem provocar ataque de oportunidade, sem gastar deslocamento.', acao: 'Passiva' },
+        { nome: 'Cruzado de Campeão', nivel: 17, desc: 'Margem crítica dos ataques desarmados sobe em 1, para 19–20. Em crítico, ganha 2 Embalo e o alvo perde a Reação até o início do seu próximo turno.', acao: 'Passiva' },
+        { nome: 'Campeão Invicto', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos: cada acerto dá 2 Embalo, Golpes custam 1 Embalo a menos (mínimo 1), Contragolpe funciona uma vez por criatura que errar você e você recebe +2 de CA.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    },
+    'Chave': {
+      proficiencias: 'Agarrar, pressionar e finalizar',
+      habs: [
+        { nome: 'Aperto Crescente', nivel: 6, desc: 'No início de cada turno seu, criatura Agarrada sofre 1 Dado de Golpe de dano de Impacto, mais 1 por turno seguido mantendo a mesma criatura, até máximo de 4 Dados de Golpe.', acao: 'Passiva' },
+        { nome: 'Escudo Humano', nivel: 9, desc: 'Enquanto mantém criatura Agarrada, ataques à distância contra você têm desvantagem por cobertura parcial. Se um ataque à distância errar, atinge a criatura agarrada no seu lugar com o mesmo dado de dano.', acao: 'Passiva' },
+        { nome: 'Suplex', nivel: 13, pe: 12, desc: 'Ação padrão contra criatura Agarrada. Vigor contra sua CD: falha sofre 6 Dados de Golpe + Força de dano de Impacto e fica Atordoada até o início do próximo turno; sucesso sofre metade e fica Caída. Contra Chefes, falha deixa apenas Caído e sem Reação até esse momento. O alvo deixa de estar agarrado.', acao: 'Ação Padrão' },
+        { nome: 'Mãos de Ferro', nivel: 17, desc: 'Pode manter até 2 criaturas Agarradas e usar Pegada até 2 vezes por turno. Com duas agarradas, Aperto Crescente para em 2 Dados por alvo e Escudo Humano atinge uma delas à sua escolha. Você pode agarrar criaturas de qualquer tamanho; contra criaturas 2 ou mais tamanhos maiores, Pegada usa desvantagem.', acao: 'Passiva' },
+        { nome: 'Submissão', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa contra criatura Agarrada. Vigor contra sua CD: falha cai a 0 PV e fica Inconsciente sem entrar em Morrendo; sucesso sofre 8 Dados de Golpe + Força e fica Enfraquecida por 1 minuto. Contra Chefes, falha causa 8 Dados de Golpe + Força e Atordoado até o próximo turno; sucesso causa metade.', acao: 'Ação Completa' },
+      ]
+    },
+    'Rua': {
+      proficiencias: 'Objetos improvisados e brigas coletivas',
+      habs: [
+        { nome: 'Pegar o que Tiver', nivel: 6, desc: 'Qualquer objeto de até 5 kg ao alcance vira arma. Sacar é ação livre 1 vez por turno. Ataques usam Combate e Dado de Golpe, com dano definido pelo mestre como Impacto, Corte ou Perfurante. No primeiro acerto com o objeto causa +1 Dado de Golpe, concede 1 Embalo extra e quebra o objeto.', acao: 'Passiva' },
+        { nome: 'Briga Generalizada', nivel: 9, pe: 8, desc: 'Ação padrão contra até 4 criaturas hostis a 1,5m. Faz 1 ataque desarmado por alvo. Cada acerto causa Dado de Golpe + Força + bônus de Punhos Treinados de dano de Impacto. O alvo faz Constituição contra sua CD; falha fica Desprevenido até sofrer um ataque, sucesso só sofre dano.', acao: 'Ação Padrão' },
+        { nome: 'Pancadaria em Grupo', nivel: 13, desc: 'Ao iniciar um Combo com aliados, o alvo fica Desprevenido antes do primeiro ataque, cada participante soma 1 Dado de Golpe ao dano de um ataque do Combo e você ganha 1 Embalo por aliado participante.', acao: 'Passiva' },
+        { nome: 'Mesa Virada', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão: exige objeto grande a até 1,5m. Arremessa o objeto em cone de 6m. Reflexo contra sua CD: falha sofre 5 Dados de Golpe + Força de dano de Impacto e fica Caída; sucesso sofre metade e continua em pé. O objeto fica como cobertura parcial até o início do seu próximo turno.', acao: 'Ação Padrão' },
+        { nome: 'Briga Total', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos contra inimigos a até 9m que possam ver você. Vontade contra sua CD: falha fica Provocado e deve atacar você na próxima ação ofensiva ou sofre desvantagem em tudo até o fim do turno; sucesso nada acontece. 1 vez por turno, ataque que erra você acerta outro inimigo a 1,5m dele sem teste e com o mesmo dano. No início de cada turno seu ganha 2 Embalo.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    }
+  }
+};
+
 HABILIDADES.Ladino = {
   base: [
     { nome: 'Golpe Furtivo', nivel: 1, desc: 'Ao acertar ataque com arma Leve, de disparo ou arremesso contra criatura em Abertura, causa +1 Dado de Brecha do mesmo tipo da arma. Vale 1 vez por turno, inclusive contra-ataques. Em crítico, os dados contam como dados de dano da arma.', acao: 'Passiva', evo: 'O Dado de Brecha escala: 1d6 (1–4), 2d6 (5–8), 3d6 (9–12), 4d6 (13–16) e 5d6 (17–20).' },
@@ -527,6 +580,16 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Lutador: [
+    { nome: 'Cabeça Dura', desc: 'Vantagem em salvaguardas contra Atordoado e Dano Brutal. Quando sofre Acerto Crítico, ganha 2 Embalo.' },
+    { nome: 'Fôlego de Ferro', desc: 'Segundo Fôlego pode ser usado 2 vezes por descanso curto e cura +1 Dado de Golpe.' },
+    { nome: 'Repertório Extra', desc: 'Aprende 1 Golpe adicional. Pode ser escolhido 2 vezes.' },
+    { nome: 'Aquecimento', desc: 'Começa cada combate com +1 Embalo e seu máximo de Embalo sobe em 1.' },
+    { nome: 'Dupla de Ringue', desc: 'Ao iniciar um Combo com um aliado, vocês ganham +2 no ataque do Combo e você ganha 1 Embalo.' },
+    { nome: 'Pé no Chão', desc: 'Vantagem em testes e salvaguardas contra empurrar, derrubar ou agarrar. Levantar do chão não gasta ação de movimento.' },
+    { nome: 'Calos nos Nós', desc: 'Ataques desarmados causam +1 de dano; soma-se ao bônus de Punhos Treinados.' },
+    { nome: 'Treino Pesado', desc: 'Sparring ensina 2 Golpes temporários, em vez de 1.' },
+  ],
   Ladino: [
     { nome: 'Corte Preciso', desc: 'Se o ataque superar a CA em 5 ou mais, causa +1d6 de dano, 1 vez por turno.' },
     { nome: 'Golpe Calculado', desc: 'Se passou o turno anterior inteiro sem atacar, seu primeiro ataque no turno seguinte tem vantagem.', evo: 'Evolução: o ataque também concede 1 Brecha.', evoNivel: 10 },

@@ -266,6 +266,31 @@ function alterarPCE(delta) {
   sincronizarPersonagem();
 }
 
+function calcularEmbaloMax() {
+  if (!estado || estado.classe !== 'Lutador') return 0;
+  let max = estado.nivel >= 17 ? 6 : estado.nivel >= 15 ? 6 : estado.nivel >= 13 ? 5 : estado.nivel >= 10 ? 5 : estado.nivel >= 5 ? 4 : 3;
+  if ((estado.talentos || []).includes('Aquecimento')) max += 1;
+  return max;
+}
+
+function calcularEmbaloInicial() {
+  if (!estado || estado.classe !== 'Lutador') return 0;
+  let inicial = estado.nivel >= 9 ? 2 : estado.nivel >= 4 ? 1 : 0;
+  if ((estado.talentos || []).includes('Aquecimento')) inicial += 1;
+  return inicial;
+}
+
+function alterarEmbalo(delta) {
+  const el = document.getElementById('embaloAtual');
+  const max = calcularEmbaloMax();
+  if (!el) return;
+  const val = Math.min(max, Math.max(0, parseInt(el.textContent, 10) + delta));
+  el.textContent = val;
+  el.style.color = val <= 0 ? '#ff4444' : val <= max * 0.3 ? '#ff9944' : '#e0d6c8';
+  sessionStorage.setItem('fragmentados_embalo', val);
+  sincronizarPersonagem();
+}
+
 function alterarXP(delta) {
   setXP(Math.max(0, (parseInt(sessionStorage.getItem('fragmentados_xp') || '0')) + delta));
 }

@@ -97,7 +97,7 @@ function carregarEstadoBase() {
 const CHAVES_FICHA = [
   'fragmentados_pvmax', 'fragmentados_pemax',
   'fragmentados_pv', 'fragmentados_pe',
-  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce',
+  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce', 'fragmentados_embalo',
   'fragmentados_pesomax', 'fragmentados_inventario', 'fragmentados_const_checks',
   'fragmentados_anel_escama_cargas', 'fragmentados_anel_escama_ativo',
   'fragmentados_puxa_corte_cargas', 'fragmentados_colar_cura_cargas',
@@ -435,6 +435,25 @@ const CLASSES_PREVIEW = {
     especificacoes: 'CD de Artífice: 8 + CS de Investigação + Bônus de Classe. Ataques de Engenho: 1d20 + Investigação. Investigação é a Aptidão da classe. O Aparato começa com Encaixes iguais ao Bônus de Classe.',
     famosos: []
   },
+  Lutador: {
+    desc: 'Luta de mãos nuas e transforma cada soco certo em Embalo, controle e poder de combate.',
+    dadoVida: '1d10', dadoVidaNum: 10,
+    vidaBase: 10, vidaAtributo: 'Vigor',
+    vidaInicial: '10 + Vigor',
+    vidaNivel: '1d10 (ou 6) + Vigor',
+    energiaInicial: 'Vigor + Destreza',
+    energiaNivel: 'Bônus de classe + Vigor',
+    energiaAtributos: ['Vigor', 'Destreza'],
+    energiaNivelAtributo: 'Vigor',
+    constanciasFixas: ['Combate', 'Atletismo', 'Constituição'],
+    constanciasEscolha: ['Reflexo', 'Acrobacia', 'Iniciativa', 'Intimidação', 'Percepção', 'Vontade'],
+    constanciasEscolhaQtd: 1,
+    conhecimento: ['Armas simples', 'Manoplas'],
+    familiaridade: [],
+    armaduras: ['Leves'],
+    especificacoes: 'CD de Lutador: 8 + CS de Combate + Bônus de Classe. Possui Aptidão em Atletismo. Ataques desarmados e com Manopla usam Combate e o Dado de Golpe em vez do dano desarmado comum.',
+    famosos: []
+  },
   Ladino: {
     desc: 'Todo cofre tem uma fechadura, todo guarda tem um bolso e todo plano tem uma brecha. Quem chega nela primeiro é o Ladino.',
     dadoVida: '1d8', dadoVidaNum: 8,
@@ -679,6 +698,42 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Lutador: {
+    secoes: [
+      {
+        titulo: 'DADO DE GOLPE E EMBALO',
+        tabela: [
+          ['Nível', 'Dado de Golpe', 'Embalo máximo', 'Embalo inicial'],
+          ['1–3', '1d4', '3', '0'],
+          ['4', '1d4', '3', '1'],
+          ['5–6', '1d6', '4', '1'],
+          ['7–8', '1d6', '4', '1'],
+          ['9', '1d8', '4', '2'],
+          ['10–12', '1d8', '5', '2'],
+          ['13–14', '1d10', '5', '2'],
+          ['15–16', '1d10', '6', '2'],
+          ['17–20', '1d12', '6', '2'],
+        ]
+      },
+      {
+        titulo: 'GOLPES',
+        texto: 'Golpes são efeitos extras declarados depois de um ataque desarmado acertar. Cada ataque aceita no máximo 1 Golpe. O Dano dos Golpes é de Impacto.',
+        lista: [
+          'Direto, Cabeçada, Gancho, Rasteira e Joelhada.',
+          'Nos níveis 7, 12 e 20 podem ser aprendidos Voadora, Cotovelada Giratória e Torção.',
+          'Embalo entra após o ataque e só pode ser gasto no ataque seguinte.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Ringue — contra-golpes, esquiva e crítica.',
+          'Chave — agarrar, carregar e finalizar.',
+          'Rua — objetos improvisados, Combos e brigas coletivas.'
+        ]
+      }
+    ]
+  },
   Ladino: {
     secoes: [
       {
