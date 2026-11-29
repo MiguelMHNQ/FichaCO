@@ -445,6 +445,58 @@ HABILIDADES.Guerreiro = {
   }
 };
 
+HABILIDADES.Ladino = {
+  base: [
+    { nome: 'Golpe Furtivo', nivel: 1, desc: 'Ao acertar ataque com arma Leve, de disparo ou arremesso contra criatura em Abertura, causa +1 Dado de Brecha do mesmo tipo da arma. Vale 1 vez por turno, inclusive contra-ataques. Em crítico, os dados contam como dados de dano da arma.', acao: 'Passiva', evo: 'O Dado de Brecha escala: 1d6 (1–4), 2d6 (5–8), 3d6 (9–12), 4d6 (13–16) e 5d6 (17–20).' },
+    { nome: 'Brechas', nivel: 1, desc: 'Máximo de 1 + Bônus de Classe: 3 Brechas (1–4), 4 (5–9), 5 (10–14) ou 6 (15–20). Começa com 1 Brecha; com 2 se começou escondido. Ganha 1 por Golpe Furtivo, Manobra vencida ou Esquivar superior em 5+. Ganha no máximo 2 por rodada. Depois de acertar, pode pagar Brechas livremente para aplicar um Golpe Sujo.', acao: 'Passiva' },
+    { nome: 'Estocada Funda', nivel: 1, desc: 'Golpe Sujo: 2 Brechas. Após acertar, causa +1 Dado de Brecha de dano.', acao: 'Ação Livre' },
+    { nome: 'Areia nos Olhos', nivel: 1, desc: 'Golpe Sujo: 1 Brecha. Reflexo contra sua CD; falha deixa Cego até o fim do próximo turno do alvo.', acao: 'Ação Livre' },
+    { nome: 'Rasteira', nivel: 3, desc: 'Golpe Sujo: 1 Brecha. Reflexo contra sua CD; falha deixa Caído.', acao: 'Ação Livre' },
+    { nome: 'Cortar Tendão', nivel: 3, desc: 'Golpe Sujo: 1 Brecha. Vigor contra sua CD; falha reduz deslocamento pela metade e impede Disparada até o fim do próximo turno do alvo.', acao: 'Ação Livre' },
+    { nome: 'Ofício de Ladrão', nivel: 2, desc: 'Com Ferramentas de Gazua, testa Prestidigitação para abrir fechaduras ou desarmar armadilhas: simples CD12, comum CD15, bom CD18, mestre ou mágico CD21. Fora de combate leva 1 minuto; em combate usa ação padrão. Sem ferramentas, testa com desvantagem.', acao: 'Passiva', evo: 'Planejar o Golpe, ação de Interlúdio: Investigação ou Percepção contra CD 10 + ND. No sucesso começa o primeiro combate com +1 Brecha e +2 em Iniciativa; em falha o mestre revela o que deixou escapar.' },
+    { nome: 'Ação Ladina', nivel: 3, desc: 'Pode usar Recuar, Disparada, Esconder-se ou Sacar/Esconder como ação bônus sem PE. Esconder-se exige cobertura ou penumbra.', acao: 'Ação Bônus' },
+    { nome: 'Truques de Rua', nivel: 5, desc: '1 vez por turno, usa Desarmar, Derrubar, Golpe de Distração ou Tropeçar como ação bônus. No lugar do teste normal, usa Reflexo, Acrobacia ou Furtividade contra a defesa da manobra. Vencer dá 1 Brecha.', acao: 'Ação Bônus' },
+    { nome: 'Ponto Fraco', nivel: 5, desc: 'Golpe Sujo: 2 Brechas. O alvo perde 2 de CA e 2 de RD físico até o início do seu próximo turno.', acao: 'Ação Livre' },
+    { nome: 'Escapar por Pouco', nivel: 7, desc: 'Em área com Reflexo para dano, passar evita todo dano e falhar causa metade. Recebe +2 em Esquivar. Superar um ataque em 5+ ao Esquivar concede 1 Brecha.', acao: 'Passiva' },
+    { nome: 'Lâmina Envenenada', nivel: 7, desc: 'Golpe Sujo: 2 Brechas. Vigor contra sua CD. Falha deixa Envenenado por 3 turnos (1d6, 1d6+2, 1d6+4); sucesso causa só 1d6 de veneno.', acao: 'Ação Livre' },
+    { nome: 'Golpe de Mestre', nivel: 9, pe: 8, uso: '1 vez por combate', desc: 'Ação padrão: ataque com vantagem contra criatura em Abertura. Se acertar, causa +1 Dado de Brecha além do Golpe Furtivo e permite até 2 Golpes Sujos diferentes pagando seus custos. Ambos recebem +2 na CD.', acao: 'Ação Padrão' },
+    { nome: 'Pancada na Nuca', nivel: 9, desc: 'Golpe Sujo: 3 Brechas. Vigor contra sua CD. Falha deixa Atordoado até o fim do próximo turno; sucesso perde a Reação. Uso máximo de 1 atordoamento desse efeito por alvo por combate. Alvos acima de nível-2 têm vantagem.', acao: 'Ação Livre' },
+    { nome: 'Bomba de Fumaça', nivel: 12, pe: 10, uso: '1 vez por descanso curto', desc: 'Ação bônus, alcance 9m, esfera de 4,5m por 3 turnos. Você e até 3 aliados escolhidos enxergam normalmente. Outras criaturas que entrarem ou começarem o turno nela fazem Reflexo contra sua CD: falha fica Cega até o fim do turno e sucesso sofre desvantagem em ataques até o fim do turno.', acao: 'Ação Bônus' },
+  ],
+  caminhos: {
+    'Sicário': {
+      proficiencias: 'Contrato marcado; ataques cada vez mais letais contra o alvo',
+      habs: [
+        { nome: 'Contrato', nivel: 6, pe: 2, desc: 'Ação bônus, 18m, marca 1 criatura que você veja até o fim da cena. Você sabe direção e distância mesmo atrás de paredes. 1 vez por rodada, o primeiro ataque contra o Contrato conta como Abertura. Se ele cair, marca outro livremente uma vez por combate.', acao: 'Ação Bônus' },
+        { nome: 'Primeiro Sangue', nivel: 9, desc: 'Se acertar o Contrato antes dele agir no combate, o Golpe Furtivo usa dano máximo nos dados e concede 2 Brechas com esse acerto.', acao: 'Passiva' },
+        { nome: 'Sangria', nivel: 13, desc: 'Ao causar Golpe Furtivo no Contrato, ele faz Vigor contra sua CD. Na falha fica Sangrando por 2 turnos e sofre 2d6 no início de cada turno; na sucesso nada ocorre.', acao: 'Passiva' },
+        { nome: 'Ponto Final', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão contra o Contrato com menos da metade dos PV. Ataque com vantagem. Na falha da Vigor do alvo ele cai a 0 PV; no sucesso sofre 8d6 do tipo da arma. Chefes com ND maior que seu nível-2 sofrem 12d6 sem chance de cair imediatamente.', acao: 'Ação Padrão' },
+        { nome: 'Contrato Selado', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos: todos os ataques contra o Contrato contam como Abertura, margem crítica aumenta em 2, ataques ignoram RD e Golpes Sujos custam 1 Brecha a menos (mínimo 0). Se ele cair a 0 PV, recebe 20 PV temporários e volta ao máximo de Brechas.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    },
+    'Gatuno': {
+      proficiencias: 'Surrupia itens, usa equipamento alheio e rouba recursos',
+      habs: [
+        { nome: 'Dedos Leves', nivel: 6, desc: '1 vez por turno ao acertar ataque armado, tenta Surrupiar sem ação: 1d20 + Prestidigitação contra 1d20 + Percepção. Sucesso pega um objeto pequeno e visível e concede 1 Brecha. Máximo de 3 furtos por combate.', acao: 'Passiva' },
+        { nome: 'Arsenal Alheio', nivel: 9, desc: 'Itens surrupiados podem ser usados como ação livre: poção em si ou aliado, granada no dono, pergaminho, munição ou veneno na arma. Dano ou cura soma +1 Dado de Brecha. O que não usar fica com você.', acao: 'Passiva' },
+        { nome: 'Tudo Tem Dono', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação padrão, 6m: Prestidigitação contra Percepção de uma criatura com acessório mágico visível. Sucesso pega 1 acessório até Super raro, nunca Relíquia/Tesouro; funciona para você até o fim do combate. Falha deixa o alvo perceber e você Desprevenido até seu próximo turno. ND alto dá vantagem ao alvo no teste.', acao: 'Ação Padrão' },
+        { nome: 'Assalto Relâmpago', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão: corre em linha reta até o dobro do deslocamento, atravessando até 4 inimigos sem ataques de oportunidade. Faz um ataque por inimigo: acerto causa dano normal +1 Dado de Brecha sem exigir Abertura e tenta Dedos Leves; cada inimigo atingido dá 1 Brecha até 3, ignorando o teto de 2 por rodada.', acao: 'Ação Padrão' },
+        { nome: 'Roubo do Século', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa, 9m: Prestidigitação contra Percepção. Sucesso escolhe Equipamento (acessório ou arma mágica por 1 hora, nunca Relíquia/Tesouro), Energia (tira 5×Bônus de Classe em PE e ganha até seu máximo) ou Bênção (pega efeito positivo ativo pelo tempo restante). Falha deixa você Desprevenido até o fim do próximo turno.', acao: 'Ação Completa' },
+      ]
+    },
+    'Malandro': {
+      proficiencias: 'Esquiva, movimento e contra-golpes sem armadura pesada',
+      habs: [
+        { nome: 'Ginga', nivel: 6, desc: 'Sem armadura média/pesada nem escudo, recebe +2 de CA. Ao vencer Esquivar contra um ataque, move-se até 3m sem provocar ataque de oportunidade como parte da reação.', acao: 'Passiva' },
+        { nome: 'Contra-golpe de Rua', nivel: 9, pe: 2, uso: '1 vez por rodada', desc: 'Reação declarada antes do resultado: se ataque corpo a corpo contra você errar, contra-ataca com Destreza sem exigir +1 em Combate. O atacante desequilibrado conta como Abertura. Errar por 5+ deixa o inimigo Desprevenido até o início do próximo turno dele.', acao: 'Reação' },
+        { nome: 'Corpo de Borracha', nivel: 13, uso: '1 vez por rodada', desc: 'Reação antes do resultado de um ataque contra você. Se acertar, paga 2 Brechas, recebe metade do dano e move-se até 3m sem provocar. Se errar, não gasta nada.', acao: 'Reação' },
+        { nome: 'Roda Viva', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão contra até 4 inimigos a 1,5m. Faz 1 ataque contra cada; acertos causam dano normal +1 Dado de Brecha sem exigir Abertura. Cada alvo faz Reflexo contra sua CD e cai Caído na falha.', acao: 'Ação Padrão' },
+        { nome: 'Rei da Malandragem', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos: ataques contra você têm desvantagem, Esquivar tem vantagem e deslocamento sobe em 6m. Contra-golpe de Rua fica sem custo PE e sem limite por rodada. Cada inimigo que errar você concede 1 Brecha, ignorando o teto de 2 por rodada.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    }
+  }
+};
+
 // ===== TRUQUES =====
 const TRUQUES = {
   Obscuro: [
@@ -475,6 +527,22 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Ladino: [
+    { nome: 'Corte Preciso', desc: 'Se o ataque superar a CA em 5 ou mais, causa +1d6 de dano, 1 vez por turno.' },
+    { nome: 'Golpe Calculado', desc: 'Se passou o turno anterior inteiro sem atacar, seu primeiro ataque no turno seguinte tem vantagem.', evo: 'Evolução: o ataque também concede 1 Brecha.', evoNivel: 10 },
+    { nome: 'Predador Noturno', desc: 'Em penumbra ou escuridão recebe +2 em testes de Furtividade.' },
+    { nome: 'Lâmina Sorrateira', desc: 'Contra criatura que ainda não notou você, o primeiro ataque recebe +2 no acerto e +1d6 de dano, 1 vez por combate.' },
+    { nome: 'Crítico Aperfeiçoado', desc: 'A margem crítica das armas Leves e à distância sobe em 1, de 19–20 para 18–20.', evo: 'O bônus sobe para +2 contra alvos em Abertura.', evoNivel: 10 },
+    { nome: 'Reflexo Assassino', desc: 'Recebe +2 em Iniciativa e começa todo combate com +1 Brecha.' },
+    { nome: 'Sangramento Profundo', desc: 'Ao acertar crítico, o alvo sofre 1d6 de sangramento por 2 turnos.', evo: 'O dano sobe para 2d6 por turno.', evoNivel: 10 },
+    { nome: 'Emboscada Mortal', desc: 'Se agir antes de um inimigo na primeira rodada, seu primeiro ataque causa +1d6 de dano, 1 vez por combate.' },
+    { nome: 'Faro de Brecha', desc: 'Seu máximo de Brechas aumenta em 1.' },
+    { nome: 'Pé na Porta', desc: 'Recebe +2 em testes de Manobra de Combate.' },
+    { nome: 'Veneno de Estimação', desc: 'A Lâmina Envenenada dura 4 turnos, aumentando o dano médio total para 26.' },
+    { nome: 'Mestre de Gazua', desc: 'As CDs da Gazua caem em 3 e o tempo gasto cai pela metade.' },
+    { nome: 'Plano B', desc: 'Planejar o Golpe concede +2 Brechas em vez de +1 e +3 em Iniciativa em vez de +2.' },
+    { nome: 'Mãos de Seda', desc: 'Recebe +2 em Prestidigitação. 1 vez por turno usa Furtar ou Plantar e Sacar ou Esconder como ação livre.' },
+  ],
   Clérigo: [
     { nome: 'Fé Dobrada', desc: 'Você mantém +1 Prece ativa ao mesmo tempo.' },
     { nome: 'Prece Antecipada', desc: 'A primeira Prece que você rezar em cada combate não custa PE.' },

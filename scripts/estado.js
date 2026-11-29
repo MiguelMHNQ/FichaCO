@@ -435,6 +435,25 @@ const CLASSES_PREVIEW = {
     especificacoes: 'CD de Artífice: 8 + CS de Investigação + Bônus de Classe. Ataques de Engenho: 1d20 + Investigação. Investigação é a Aptidão da classe. O Aparato começa com Encaixes iguais ao Bônus de Classe.',
     famosos: []
   },
+  Ladino: {
+    desc: 'Todo cofre tem uma fechadura, todo guarda tem um bolso e todo plano tem uma brecha. Quem chega nela primeiro é o Ladino.',
+    dadoVida: '1d8', dadoVidaNum: 8,
+    vidaBase: 8, vidaAtributo: 'Vigor',
+    vidaInicial: '8 + Vigor',
+    vidaNivel: '1d8 (ou 5) + Vigor',
+    energiaInicial: 'Destreza + Sabedoria',
+    energiaNivel: 'Bônus de classe + Destreza',
+    energiaAtributos: ['Destreza', 'Sabedoria'],
+    energiaNivelAtributo: 'Destreza',
+    constanciasFixas: ['Furtividade', 'Prestidigitação'],
+    constanciasEscolha: ['Acrobacia', 'Combate', 'Enganação', 'Intuição', 'Investigação', 'Percepção', 'Pontaria', 'Reflexo'],
+    constanciasEscolhaQtd: 2,
+    conhecimento: ['Armas simples', 'Todas as Adagas', 'Espada curta', 'Floreto', 'Disco Laminado', 'Arco curto', 'Besta de mão'],
+    familiaridade: [],
+    armaduras: ['Leves'],
+    especificacoes: 'CD de Ladino: 8 + CS de Furtividade + Bônus de Classe. Treinamento inicial: 1 série em Furtividade. Aptidão em Furtividade. Mão Ágil usa Destreza no ataque e dano com armas Leves e arremessos. Ferramentas: Gazua.',
+    famosos: []
+  },
   Cozinheiro: {
     desc: 'Uma boa aventura precisa de um bom acompanhamento. Combina facas de precisão com temperos e porções capazes de sustentar seus aliados.',
     dadoVida: '1d8', dadoVidaNum: 8,
@@ -660,6 +679,38 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Ladino: {
+    secoes: [
+      {
+        titulo: 'DADO DE BRECHA',
+        tabela: [
+          ['Nível', 'Dado', 'Brechas máximas'],
+          ['1–4', '1d6', '3'],
+          ['5–8', '2d6', '4'],
+          ['9–12', '3d6', '5'],
+          ['13–16', '4d6', '5'],
+          ['17–20', '5d6', '6'],
+        ]
+      },
+      {
+        titulo: 'ABERTURAS E BRECHAS',
+        texto: 'Uma criatura está em Abertura se estiver Desprevenida, flanqueada, escondida do seu ataque ou sofrer condições como Agarrado, Amedrontado, Apavorado, Atordoado, Caído, Cego, Enfraquecido, Imóvel, Paralisado, Incapacitado ou Inconsciente.',
+        lista: [
+          'Brechas ganhas por Golpe Furtivo, Manobra vencida ou Esquivar superior.',
+          'Limite de 2 Brechas novas por rodada.',
+          'As Brechas são gastas em Golpes Sujos após um acerto.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Sicário — Contratos contra um alvo marcado.',
+          'Gatuno — Dedos leves, furtos e itens alheios.',
+          'Malandro — Ginga, esquiva e contra-golpes.'
+        ]
+      }
+    ]
+  },
   Clérigo: {
     secoes: [
       {
