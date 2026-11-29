@@ -97,7 +97,7 @@ function carregarEstadoBase() {
 const CHAVES_FICHA = [
   'fragmentados_pvmax', 'fragmentados_pemax',
   'fragmentados_pv', 'fragmentados_pe',
-  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce', 'fragmentados_embalo', 'fragmentados_inercia',
+  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce', 'fragmentados_embalo', 'fragmentados_inercia', 'fragmentados_voto',
   'fragmentados_pesomax', 'fragmentados_inventario', 'fragmentados_const_checks',
   'fragmentados_anel_escama_cargas', 'fragmentados_anel_escama_ativo',
   'fragmentados_puxa_corte_cargas', 'fragmentados_colar_cura_cargas',
@@ -435,6 +435,25 @@ const CLASSES_PREVIEW = {
     especificacoes: 'CD de Artífice: 8 + CS de Investigação + Bônus de Classe. Ataques de Engenho: 1d20 + Investigação. Investigação é a Aptidão da classe. O Aparato começa com Encaixes iguais ao Bônus de Classe.',
     famosos: []
   },
+  Paladino: {
+    desc: 'Faz uma promessa no início da cena e paga o preço dela entre Graça, Castigo Sagrado e um voto cumprido.',
+    dadoVida: '1d10', dadoVidaNum: 10,
+    vidaBase: 10, vidaAtributo: 'Vigor',
+    vidaInicial: '10 + Vigor',
+    vidaNivel: '1d10 (ou 6) + Vigor',
+    energiaInicial: 'Carisma + Vigor',
+    energiaNivel: 'Bônus de classe + Carisma',
+    energiaAtributos: ['Carisma', 'Vigor'],
+    energiaNivelAtributo: 'Carisma',
+    constanciasFixas: ['Combate', 'Vontade'],
+    constanciasEscolha: ['Atletismo', 'Constituição', 'Intimidação', 'Intuição', 'Medicina', 'Percepção', 'Persuasão'],
+    constanciasEscolhaQtd: 2,
+    conhecimento: ['Armas simples', 'Espadas curtas', 'Espadas longas', 'Maças', 'Martelos'],
+    familiaridade: [],
+    armaduras: ['Leves', 'Médias', 'Pesadas', 'Escudos'],
+    especificacoes: 'CD de Paladino: 8 + CS de Vontade + Bônus de Classe. Possui Aptidão em Vontade. Usa Vontade nas magias e no dano mágico. Atributos principais: Força, Carisma e Vigor.',
+    famosos: []
+  },
   Monge: {
     desc: 'Treina o corpo até ele virar arma e armadura, esperando os ataques e devolvendo-os pela mesma reação.',
     dadoVida: '1d8', dadoVidaNum: 8,
@@ -717,6 +736,38 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Paladino: {
+    secoes: [
+      {
+        titulo: 'DADO DE VOTO',
+        tabela: [
+          ['Nível', 'Dado de Voto'],
+          ['1–4', '1d6'],
+          ['5–8', '2d6'],
+          ['9–12', '3d6'],
+          ['13–16', '4d6'],
+          ['17–20', '5d6'],
+        ]
+      },
+      {
+        titulo: 'VOTOS',
+        texto: 'Cada Voto tem Cláusula, Graça e Cumprido. Quebrar um voto encerra sua Graça, causa 1 Dado de Voto de dano psíquico sem RD e perde a Reação até o próximo turno.',
+        lista: [
+          'Escudo — protege aliados e troca o seu lugar pelo deles.',
+          'Lâmina — dedica ataques ao alvo escolhido.',
+          'Penitência — aceita ferir a si mesmo para fortalecer a cura.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Baluarte — Voto do Escudo e proteção.',
+          'Sentença — Voto da Lâmina e culpa radiante.',
+          'Penitente — Voto da Penitência e luz pela dor.'
+        ]
+      }
+    ]
+  },
   Monge: {
     secoes: [
       {

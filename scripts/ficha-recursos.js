@@ -313,6 +313,20 @@ function alterarInercia(delta) {
   sincronizarPersonagem();
 }
 
+function calcularDadoVoto() {
+  if (!estado || estado.classe !== 'Paladino') return '1d6';
+  if (estado.nivel >= 17) return '5d6';
+  if (estado.nivel >= 13) return '4d6';
+  if (estado.nivel >= 9) return '3d6';
+  if (estado.nivel >= 5) return '2d6';
+  return '1d6';
+}
+
+function definirVotoAtivo(valor) {
+  sessionStorage.setItem('fragmentados_voto', valor || '');
+  sincronizarPersonagem();
+}
+
 function alterarXP(delta) {
   setXP(Math.max(0, (parseInt(sessionStorage.getItem('fragmentados_xp') || '0')) + delta));
 }

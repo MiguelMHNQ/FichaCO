@@ -445,6 +445,54 @@ HABILIDADES.Guerreiro = {
   }
 };
 
+HABILIDADES.Paladino = {
+  base: [
+    { nome: 'Votos', nivel: 1, pe: 1, desc: 'Ação livre 1 vez por turno: no início da cena jura Escudo, Lâmina ou Penitência por 1 PE até o fim da cena. O Voto ativo concede Cláusula, Graça e futuro Cumprido. Jurar outro quebra o anterior. Quebrar encerra a Graça, causa 1 Dado de Voto de dano psíquico sem RD e perde a Reação até o próximo turno; efeito fora do controle não gera culpa.', acao: 'Ação Livre' },
+    { nome: 'Voto do Escudo', nivel: 1, desc: 'Cláusula: termina cada turno seu a até 3m de um aliado de pé. Graça: +1 CA, +2 a partir do nível 9, e 1 vez por rodada pode Interpor para trocar de lugar com aliado a 3m. Interpor impede ataque de oportunidade e compara o dano com sua CA; reduz dano em 1 DV se acertar. Cumprido: você e aliados a 6m recuperam 1 DV + Carisma em PV.', acao: 'Passiva' },
+    { nome: 'Voto da Lâmina', nivel: 1, desc: 'Ao jurar, escolhe uma criatura hostil como Alvo. Só ataca o Alvo ofensivamente e só usa reações defensivas contra outros. Graça: +1 no ataque contra o Alvo, +2 a partir do nível 9; Castigo Sagrado contra o Alvo rola DV duas vezes e fica o maior. Nível 9: 1 ataque adicional por 2 PE; nível 17: até 2 extras por 2 PE cada. Cumpre-se ao reduzir o Alvo a 0 PV, recuperando PE igual a 1 DV.', acao: 'Passiva' },
+    { nome: 'Voto da Penitência', nivel: 1, desc: 'Cláusula: não recupera PV de nenhuma fonte e pode recusar cura. Graça: Mãos Consagradas pode pagar PV em vez de PE, 3 PV por PE, e cura 2 DV em vez de 1. 1 vez por rodada recupera PE igual ao Bônus de Classe ao sofrer dano de ataque. Cumprido: recupera 2 DV de PV.', acao: 'Passiva' },
+    { nome: 'Castigo Sagrado', nivel: 1, desc: 'Ao acertar ataque corpo a corpo com arma, pode gastar 1 PE (2 no 5–8, 3 no 9–12, 4 no 13–16 ou 5 no 17–20) uma vez por turno para causar +1 DV de dano radiante. Mortos-vivos e criaturas de Místico Escuridão recebem +1d6.', acao: 'Nenhuma (ativada ao acertar)' },
+    { nome: 'Mãos Consagradas', nivel: 2, pe: 2, desc: 'Ação padrão, toque, custa 2 PE (3 no 5–8, 4 no 9–12, 5 no 13–16, 6 no 17–20). Cura 1 DV + Carisma em PV até o máximo e estanca Sangramento. Apenas 1 vez por rodada em uma criatura; não funciona em mortos-vivos ou construtos. Evolui no nível 12 para ação bônus.', acao: 'Ação Padrão' },
+    { nome: 'Aura de Devoção', nivel: 3, desc: 'Você tem vantagem contra Amedrontado e Apavorado em raio de 3m enquanto consciente. Aliados na aura recebem +1 em salvaguardas contra esses estados e efeitos mentais. Evolui no nível 9 para raio de 6m e bônus de aliados de +2.', acao: 'Passiva' },
+    { nome: 'Voto Cumprido', nivel: 5, uso: '1 vez por combate', desc: 'Ação livre no seu turno: após manter o Voto por pelo menos 2 rodadas completas, cumpri-lo voluntariamente encerra o Voto e aplica seu Cumprido. Depois pode jurar um Voto novo por 1 PE. Voto da Lâmina cumpre-se imediatamente ao derrubar o Alvo.', acao: 'Ação Livre' },
+    { nome: 'Magia Sagrada', nivel: 7, desc: 'Aprende 2 magias de Místico Luz ou Essência dos volumes 1–3. Usa PE no lugar de Mana: 2/4/6/10/14 PE nos volumes 1/2/3/4/5. Usa Vontade no ataque mágico e CD do Paladino em salvaguardas. Troca 1 magia conhecida por outra do mesmo volume em descanso longo. Evolui nível 12: +1 magia e volume 4; nível 17: +1 magia e volume 5.', acao: 'Passiva' },
+    { nome: 'Purificar', nivel: 9, pe: 6, desc: 'Ação padrão, toque: remove Cegueira, Surdez, Amedrontado, Apavorado, Enfraquecido, Envenenado ou Sangramento sem teste. Para Hemorragia, Decomposição, Paralisado ou maldição, faz Vontade contra CD18; sucesso remove, falha permite nova tentativa no próximo turno.', acao: 'Ação Padrão' },
+    { nome: 'Voto Duplo', nivel: 12, pe: 2, desc: 'Pode manter 2 Votos diferentes. Ação livre no segundo Voto custa 2 PE. Quebrar um afeta apenas ele e o outro continua; Voto Cumprido passa a valer 1 vez por combate para cada Voto. Mãos Consagradas vira ação bônus nesta evolução.', acao: 'Passiva' },
+  ],
+  caminhos: {
+    'Baluarte': {
+      proficiencias: 'Proteção, escudo e defesa coletiva',
+      habs: [
+        { nome: 'Brado de Guarda', nivel: 6, pe: 4, desc: 'Ação bônus, alcance 9m: até 2 inimigos fazem Vontade contra sua CD. Falha deixa o alvo com desvantagem em ataques contra criaturas que não sejam você até o fim do próximo turno; sucesso nada acontece. Não afeta criaturas sem mente.', acao: 'Ação Bônus' },
+        { nome: 'Muralha Viva', nivel: 9, desc: 'Com Voto do Escudo ativo recebe RD 3 contra dano físico e Interpor deixa de gastar reação, mantendo 1 vez por rodada.', acao: 'Passiva' },
+        { nome: 'Santuário do Escudo', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação padrão: crava o escudo em círculo de 6m de diâmetro por 4 turnos. Você e aliados dentro recebem +2 CA, não podem ser derrubados ou empurrados e recuperam seu bônus de Carisma em PV ao começar o turno. Se sair ou ficar Inconsciente, acaba.', acao: 'Ação Padrão', duracao: '4 turnos' },
+        { nome: 'Juramento de Ferro', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Reação até 12m: ao aliado cair a 0 PV, mova-se até ele sem ataque de oportunidade e troque de lugar. Sofra o dano no lugar dele reduzido em 3 Dado de Voto. O aliado não cai; se o dano reduzir você a 0, entra em Morrendo normalmente.', acao: 'Reação' },
+        { nome: 'Último Bastião', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos: RD 8 contra todo dano, imunidade a Derrubado, Empurrado, Agarrado, Atordoado e Amedrontado. Aliados a 6m recebem RD4 e +2 CA. Interpor fica irrestrito e sem reação; deslocamento é 0. Ao fim, você e aliados próximos recuperam 2 DV.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    },
+    'Sentença': {
+      proficiencias: 'Culpa radiante e condenação',
+      habs: [
+        { nome: 'Retribuição', nivel: 6, desc: 'Criaturas que causam dano a você ou aliado a 9m recebem 1 marca de Culpa, até 3 por criatura e 1 por rodada. Marcas somem no fim do combate. Ao acertar uma criatura marcada, pode gastar todas como ação livre para causar +1d6 radiante por marca, +1d8 por marca a partir do nível 13.', acao: 'Passiva' },
+        { nome: 'Veredito', nivel: 9, pe: 8, uso: '1 vez por combate', desc: 'Ação padrão, alcance 12m, alvo com marca: Vontade contra sua CD. Falha sofre 3d8 + 1d6 por marca de dano radiante e fica Enfraquecida até o fim do próximo turno; sucesso sofre metade e nenhuma condição. As marcas somem.', acao: 'Ação Padrão' },
+        { nome: 'Tribunal de Luz', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação padrão: círculo de 6m de raio ao redor de você. Cada inimigo faz Vontade contra sua CD. Falha sofre 6d6 radiante e recebe 2 marcas de Culpa; sucesso sofre metade e recebe 1 marca.', acao: 'Ação Padrão' },
+        { nome: 'Decreto', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão por 3 turnos contra criatura a 18m. Vontade contra sua CD: falha fica Condenada por 3 turnos, você e aliados recebem +2 no ataque e o primeiro golpe de cada um por turno causa +2d6 radiante; sucesso Condenada até o fim do próximo turno. Não pode ficar invisível ou se esconder.', acao: 'Ação Padrão', duracao: '3 turnos' },
+        { nome: 'Última Sentença', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa a 18m: Vontade contra sua CD, com desvantagem se tiver 3 marcas. Falha sofre 10d8 radiante, fica Desprevenida e Imóvel por 1 turno e cai a 0 PV se ficar em 20% dos PV máximos ou menos. Sucesso sofre metade sem condição. Chefes com ND alto sofrem +4d8 em vez de cair.', acao: 'Ação Completa' },
+      ]
+    },
+    'Penitente': {
+      proficiencias: 'Cura pela dor e luz pelo sangue',
+      habs: [
+        { nome: 'Ferida Aberta', nivel: 6, uso: '1 vez por turno', desc: 'Ação bônus: sofre 1 DV de PV sem redução de RD e nunca abaixo de 1 PV, então escolha Transfusão (aliado a 6m cura 1 DV), Fúria (próximo ataque com arma causa +1 DV radiante) ou Fôlego (recupera PE igual ao dano sofrido).', acao: 'Ação Bônus' },
+        { nome: 'Luz da Chaga', nivel: 9, desc: 'Abaixo da metade dos PV máximos, Castigo Sagrado, Mãos Consagradas e Ferida Aberta rolam o DV duas vezes e ficam com o maior resultado.', acao: 'Passiva' },
+        { nome: 'Absolvição', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação padrão com toque em aliado: remove todas condições negativas. Hemorragia, Decomposição ou maldição exigem Vontade CD18. Recupera até 2 DV em PV iguais ao dano sofrido por você desde o início do combate.', acao: 'Ação Padrão' },
+        { nome: 'Cálice da Penitência', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação padrão, alcance 9m, até 4 aliados: sofre 2 DV de dano verdadeiro sem RD e nunca abaixo de 1 PV. Cada aliado recupera 2 DV + Carisma em PV e perde 1 condição negativa leve.', acao: 'Ação Padrão' },
+        { nome: 'Ascensão do Penitente', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa por 3 turnos: não pode cair abaixo de 1 PV, Ferida Aberta não custa PV, ataques com arma causam +2d8 radiante 1 vez por turno e aliados a 9m recuperam 1 DV no início do turno. Ao fim sofre 2 DV de dano psíquico sem cair abaixo de 1 PV e fica Cansado até o fim do próximo turno.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    }
+  }
+};
+
 HABILIDADES.Monge = {
   base: [
     { nome: 'Corpo Disciplinado', nivel: 1, desc: 'Ataques desarmados usam Combate e causam Dado de Punho + Destreza ou Força à escolha +1 de dano, crítico 19–20/1d. Com raça desarmada, usa o maior dado sem somar. Com Bastões usa Destreza e não soma o Dado de Punho. Sem armadura ou escudo, CA = 10 + Destreza + (Bônus de Classe − 1). Evolução nível 6: dano desarmado sobe de +1 para +2.', acao: 'Passiva' },
@@ -627,6 +675,16 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Paladino: [
+    { nome: 'Voto Firme', desc: 'O primeiro Voto de cada cena não custa PE.' },
+    { nome: 'Perdão', desc: '1 vez por descanso curto, ao quebrar ou abandonar um Voto, evita a Quebra: perde só a Graça, sem dano ou perda de Reação.' },
+    { nome: 'Mãos Longas', desc: 'Mãos Consagradas passa a ter alcance de 6m.' },
+    { nome: 'Castigo Pesado', desc: 'Castigo Sagrado causa +3 de dano radiante fixo.' },
+    { nome: 'Aura Ampla', desc: 'O raio da Aura de Devoção aumenta em 3m.' },
+    { nome: 'Colheita Farta', desc: 'O Cumprido de qualquer Voto soma +1 Dado de Voto ao efeito.' },
+    { nome: 'Fé Ampla', desc: 'Aprende 1 magia adicional de Magia Sagrada, até o volume máximo que já pode aprender.' },
+    { nome: 'Palavra Empenhada', desc: 'Enquanto tiver Voto ativo, recebe +3 em Persuasão e Intimidação.' },
+  ],
   Monge: [
     { nome: 'Fôlego Fundo', desc: 'Sua Inércia máxima sobe em 1 e você começa cada combate com 2 Inércia.' },
     { nome: 'Desvio Curto', desc: 'Quando Esquivar dá certo, pode mover 1,5m sem provocar ataques de oportunidade, 1 vez por rodada.' },
