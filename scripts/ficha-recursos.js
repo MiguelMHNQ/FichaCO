@@ -291,6 +291,28 @@ function alterarEmbalo(delta) {
   sincronizarPersonagem();
 }
 
+function calcularInerciaMax() {
+  if (!estado || estado.classe !== 'Monge') return 0;
+  const bonus = estado.nivel >= 15 ? 5 : estado.nivel >= 10 ? 4 : estado.nivel >= 5 ? 3 : 2;
+  return bonus + 1 + ((estado.talentos || []).includes('Fôlego Fundo') ? 1 : 0);
+}
+
+function calcularInerciaInicial() {
+  if (!estado || estado.classe !== 'Monge') return 0;
+  return (estado.talentos || []).includes('Fôlego Fundo') ? 2 : 1;
+}
+
+function alterarInercia(delta) {
+  const el = document.getElementById('inerciaAtual');
+  const max = calcularInerciaMax();
+  if (!el) return;
+  const val = Math.min(max, Math.max(0, parseInt(el.textContent, 10) + delta));
+  el.textContent = val;
+  el.style.color = val <= 0 ? '#ff4444' : val <= max * 0.3 ? '#ff9944' : '#e0d6c8';
+  sessionStorage.setItem('fragmentados_inercia', val);
+  sincronizarPersonagem();
+}
+
 function alterarXP(delta) {
   setXP(Math.max(0, (parseInt(sessionStorage.getItem('fragmentados_xp') || '0')) + delta));
 }

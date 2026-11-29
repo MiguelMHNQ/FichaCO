@@ -445,6 +445,53 @@ HABILIDADES.Guerreiro = {
   }
 };
 
+HABILIDADES.Monge = {
+  base: [
+    { nome: 'Corpo Disciplinado', nivel: 1, desc: 'Ataques desarmados usam Combate e causam Dado de Punho + Destreza ou Força à escolha +1 de dano, crítico 19–20/1d. Com raça desarmada, usa o maior dado sem somar. Com Bastões usa Destreza e não soma o Dado de Punho. Sem armadura ou escudo, CA = 10 + Destreza + (Bônus de Classe − 1). Evolução nível 6: dano desarmado sobe de +1 para +2.', acao: 'Passiva' },
+    { nome: 'Inércia', nivel: 1, desc: 'Máximo de Bônus de Classe +1. Começa com 1 em combate e zera ao fim. Ganha 1 ao usar um Bloquear ou Esquivar que funcione, ao Contra-atacar acertadamente ou ao Respirar. Respirar é ação de Movimento, 1 vez por turno. Concentrar também concede +2 Inércia.', acao: 'Passiva' },
+    { nome: 'Descarga', nivel: 1, desc: '1 vez por turno após acertar ataque desarmado ou Contra-atacar, gasta Inércia como ação livre. Cada ponto soma 1 Dado de Punho, até o seu Bônus de Classe por golpe.', acao: 'Ação Livre' },
+    { nome: 'Guarda Marcial', nivel: 2, desc: 'Sem arma ou escudo, Bloquear soma Bônus de Classe à CA e redução além da Constituição; Esquivar ganha +2 no teste; Contra-atacar ganha +2 no acerto e pode usar Descarga.', acao: 'Passiva' },
+    { nome: 'Reação Fluida', nivel: 2, desc: 'Quando já usou reação no turno e for alvo de outro ataque, gasta 2 Inércia como ação livre para fazer outra Reação Especial. 1 vez por rodada. Evolui no nível 12 para custo de 1 Inércia.', acao: 'Ação Livre' },
+    { nome: 'Manobra Encaixada', nivel: 3, desc: 'Ação livre ao acertar ataque desarmado, 1 vez por turno e custa 1 Inércia. Aplica Derrubar, Empurrar, Desarmar ou Golpe de Distração; o alvo faz a salvaguarda correspondente contra sua CD em vez do teste normal.', acao: 'Ação Livre' },
+    { nome: 'Cadência', nivel: 5, desc: 'O segundo ataque desarmado da ação bônus perde a penalidade de -2 e pode ser feito mesmo após o primeiro errar. Se ambos acertarem o mesmo alvo, aplica uma Manobra Encaixada grátis, além do limite normal da Manobra. Evolui no nível 13: se ambos acertarem, faz um terceiro ataque desarmado sem penalidade como ação livre.', acao: 'Passiva' },
+    { nome: 'Foco Interior', nivel: 7, desc: 'Concentrar usa apenas a ação Padrão: ainda pode usar bônus e movimento no mesmo turno. Mantém vantagem em Esquivar, reação adicional e concede +2 Inércia.', acao: 'Passiva' },
+    { nome: 'Mente Serena', nivel: 9, desc: 'Vantagem contra Amedrontado, Apavorado e Atordoado. No início do turno pode gastar 2 Inércia como ação livre para encerrar Amedrontado, Apavorado, Atordoado, Cegueira ou Surdez em si.', acao: 'Ação Livre' },
+    { nome: 'Respiração Plena', nivel: 12, desc: 'Respirar vira ação livre, ainda 1 vez por turno. Enquanto estiver no máximo de Inércia, recebe RD igual ao Bônus de Classe contra dano físico de Corte, Perfuração e Impacto.', acao: 'Passiva' },
+  ],
+  caminhos: {
+    'Contragolpe': {
+      proficiencias: 'Devolve golpes e estende reações',
+      habs: [
+        { nome: 'Resposta Pronta', nivel: 6, pe: 2, uso: '1 vez por rodada', desc: 'Reação: quando ataque corpo a corpo contra você errar por Esquivar, Bloqueio ou erro normal, faça Contra-atacar sem gastar sua reação. Aplica o bônus da Guarda Marcial e pode usar Descarga.', acao: 'Reação' },
+        { nome: 'Peso Devolvido', nivel: 9, pe: 8, uso: '1 vez por combate', desc: 'Reação junto de Bloquear bem-sucedido: após a redução, o dano restante é dividido pela metade. Você sofre metade e o atacante sofre a outra metade como dano de Impacto sem teste; ele faz Força contra sua CD e cai Caído na falha.', acao: 'Reação' },
+        { nome: 'Maré Reversa', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Reação contra ataque corpo a corpo que errar você: redireciona sem teste a um outro inimigo a até 3m do atacante. Ele sofre dano normal do ataque sem crítico; o novo alvo faz Reflexo contra sua CD e sofre dano inteiro na falha ou metade no sucesso.', acao: 'Reação' },
+        { nome: 'Tempo Esticado', nivel: 17, pe: 16, uso: '1 vez por combate', desc: 'Ação livre no seu turno por 3 turnos: você recebe 2 reações adicionais por rodada, limitadas a Bloquear, Esquivar e Contra-atacar. Cada reação bem-sucedida concede 2 Inércia em vez de 1.', acao: 'Ação Livre', duracao: '3 turnos' },
+        { nome: 'O Golpe Que Já Foi Dado', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação livre por 3 turnos: vantagem em Bloquear e Esquivar e nenhuma limitação de reação entre essas três reações especiais. Toda reação bem-sucedida causa ao atacante 2 Dados de Punho + Constituição de dano de Impacto sem teste e concede 1 Inércia. Ao fim fica Cansado até o fim do próximo turno.', acao: 'Ação Livre', duracao: '3 turnos' },
+      ]
+    },
+    'Pontos Vitais': {
+      proficiencias: 'Controle corporal e dano interno',
+      habs: [
+        { nome: 'Ponto Vital', nivel: 6, desc: 'Ação livre ao acertar ataque desarmado, 1 vez por turno e custa 1 Inércia. Escolhe Juntas (Enfraquecido), Nervos (Imóvel) ou Olhos (Cegueira). O alvo faz Constituição contra sua CD; na falha sofre o efeito até o fim do próximo turno, no sucesso nada ocorre.', acao: 'Ação Livre' },
+        { nome: 'Nó Nervoso', nivel: 9, pe: 8, uso: '1 vez por combate', desc: 'Ataque desarmado com ação padrão. Na falha de Constituição contra sua CD o alvo fica Atordoado até o fim do próximo turno; no sucesso fica Enfraquecido até esse momento. Chefes nunca ficam Atordoados e Enfraquecem por 2 turnos na falha.', acao: 'Ação Padrão' },
+        { nome: 'Fraqueza Aberta', nivel: 13, desc: '1 vez por turno, ataque desarmado contra alvo com Caído, Enfraquecido, Imóvel, Cego, Atordoado, Agarrado ou Desprevenido causa +2 Dados de Punho e margem crítica sobe em 1, de 19–20 para 18–20.', acao: 'Passiva' },
+        { nome: 'Colapso Interno', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ataque desarmado. Se acertar, o alvo faz Constituição contra sua CD. Falha sofre 6d8 de dano interno que ignora RD e fica Sangrando; sucesso sofre metade e nada mais.', acao: 'Ação Padrão' },
+        { nome: 'Toque dos Mil Dias', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa com ataque desarmado. Constituição contra sua CD: falha sofre 10d8 de dano interno que ignora RD e fica Atordoado por 2 turnos; zerar PV mata na hora sem salvaguarda contra morte. Sucesso sofre metade sem Atordoado. Chefes não morrem de uma vez e ficam Enfraquecidos por 2 turnos na falha.', acao: 'Ação Completa' },
+      ]
+    },
+    'Mestre': {
+      proficiencias: 'Ensino, defesa e suporte coletivo',
+      habs: [
+        { nome: 'Lição', nivel: 6, pe: 2, desc: 'Ação bônus, alcance 6m, até 4 turnos. Um aliado que veja ou ouça você recebe +1 em uma Constância escolhida, +2 a partir do nível 10 e +3 a partir do 15. Mantém até 2 Lições e cada aliado só tem 1. No Interlúdio, seu ensino permite Treinar permanente em 1 cena em vez de 2, 1 aliado por Interlúdio.', acao: 'Ação Bônus', duracao: '4 turnos' },
+        { nome: 'Defender o Aluno', nivel: 9, pe: 4, desc: 'Reação ao atacar aliado corpo a corpo a até 6m. Move-se até 4,5m sem provocar ataque de oportunidade, coloca-se ao lado dele e Bloqueia o ataque no seu lugar usando sua CA e seu Bloquear.', acao: 'Reação' },
+        { nome: 'Treino de Grupo', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação padrão por 4 turnos: aliados a até 6m recebem uma Lição na mesma Constância sem gastar suas duas Lições e ganham 1 reação adicional por rodada limitada a Bloquear, Esquivar ou Contra-atacar.', acao: 'Ação Padrão', duracao: '4 turnos' },
+        { nome: 'Aula Magna', nivel: 17, pe: 16, uso: '1 vez por descanso longo', desc: 'Ação bônus, alcance 9m: 1 aliado recebe 1 Ação Padrão adicional neste turno, limitada a Atacar.', acao: 'Ação Bônus' },
+        { nome: 'Escola Viva', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação completa, alcance 15m, por 3 turnos. Aliados na área recebem +2 em ataques, CA e salvaguardas, 1 reação especial adicional e recuperam 2d10 + Sabedoria em PV no início de cada turno. Você ganha 1 Inércia 1 vez por rodada quando um aliado afetado acertar.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    }
+  }
+};
+
 HABILIDADES.Lutador = {
   base: [
     { nome: 'Punhos Treinados', nivel: 1, desc: 'Ataques desarmados e com Manopla usam Combate e causam Dado de Golpe + Força de dano de Impacto. Com Manopla ou Luvas Reforçadas, vale o maior dado e continuam os bônus do item; recebe +1 no acerto e dano. Crítico dos punhos é 20/2d. Após acertar na ação Padrão, faz um segundo ataque desarmado na ação bônus com -2 no acerto.', acao: 'Passiva', evo: 'Nível 10: os bônus sobem para +2 no ataque e +2 no dano.' },
@@ -580,6 +627,17 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Monge: [
+    { nome: 'Fôlego Fundo', desc: 'Sua Inércia máxima sobe em 1 e você começa cada combate com 2 Inércia.' },
+    { nome: 'Desvio Curto', desc: 'Quando Esquivar dá certo, pode mover 1,5m sem provocar ataques de oportunidade, 1 vez por rodada.' },
+    { nome: 'Punho Afiado', desc: 'Ataques desarmados ganham +1 de dano. Soma-se ao bônus de Corpo Disciplinado.' },
+    { nome: 'Palma Dupla', desc: 'Descarga pode ser usada em 2 golpes por turno; o limite de Inércia por golpe continua valendo.' },
+    { nome: 'Respiro Interior', desc: '1 vez por descanso curto, ao Respirar, recupera 1d6 + o bônus de Constituição em PV.' },
+    { nome: 'Calma Absoluta', desc: 'Recebe +2 em salvaguardas de Vontade e vantagem contra a Manobra Provocar.' },
+    { nome: 'Dar Cera, Tirar Cera', desc: 'Quando Esquivar dá certo, seu próximo Bloquear até o fim da rodada ganha +2. Quando Bloquear dá certo, seu próximo Esquivar até o fim da rodada ganha +2.' },
+    { nome: 'Ponto Fraco', desc: 'Restrito aos Pontos Vitais: a CD deles e do Nó Nervoso sobe em 2.' },
+    { nome: 'Segunda Lição', desc: 'Restrito ao Mestre: mantém até 3 Lições ao mesmo tempo.' },
+  ],
   Lutador: [
     { nome: 'Cabeça Dura', desc: 'Vantagem em salvaguardas contra Atordoado e Dano Brutal. Quando sofre Acerto Crítico, ganha 2 Embalo.' },
     { nome: 'Fôlego de Ferro', desc: 'Segundo Fôlego pode ser usado 2 vezes por descanso curto e cura +1 Dado de Golpe.' },

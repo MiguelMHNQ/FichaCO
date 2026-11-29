@@ -97,7 +97,7 @@ function carregarEstadoBase() {
 const CHAVES_FICHA = [
   'fragmentados_pvmax', 'fragmentados_pemax',
   'fragmentados_pv', 'fragmentados_pe',
-  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce', 'fragmentados_embalo',
+  'fragmentados_ca', 'fragmentados_ca_ajuste', 'fragmentados_xp', 'fragmentados_pce', 'fragmentados_embalo', 'fragmentados_inercia',
   'fragmentados_pesomax', 'fragmentados_inventario', 'fragmentados_const_checks',
   'fragmentados_anel_escama_cargas', 'fragmentados_anel_escama_ativo',
   'fragmentados_puxa_corte_cargas', 'fragmentados_colar_cura_cargas',
@@ -435,6 +435,25 @@ const CLASSES_PREVIEW = {
     especificacoes: 'CD de Artífice: 8 + CS de Investigação + Bônus de Classe. Ataques de Engenho: 1d20 + Investigação. Investigação é a Aptidão da classe. O Aparato começa com Encaixes iguais ao Bônus de Classe.',
     famosos: []
   },
+  Monge: {
+    desc: 'Treina o corpo até ele virar arma e armadura, esperando os ataques e devolvendo-os pela mesma reação.',
+    dadoVida: '1d8', dadoVidaNum: 8,
+    vidaBase: 8, vidaAtributo: 'Vigor',
+    vidaInicial: '8 + Vigor',
+    vidaNivel: '1d8 (ou 5) + Vigor',
+    energiaInicial: 'Sabedoria + Vigor',
+    energiaNivel: 'Bônus de classe + Sabedoria',
+    energiaAtributos: ['Sabedoria', 'Vigor'],
+    energiaNivelAtributo: 'Sabedoria',
+    constanciasFixas: ['Combate', 'Reflexo', 'Constituição'],
+    constanciasEscolha: ['Acrobacia', 'Atletismo', 'Intuição', 'Percepção', 'Vontade', 'Medicina'],
+    constanciasEscolhaQtd: 1,
+    conhecimento: ['Armas simples', 'Bastões', 'Nunchaku'],
+    familiaridade: [],
+    armaduras: [],
+    especificacoes: 'CD de Monge: 8 + CS de Combate + Bônus de Classe. Começa com 1 série de treino em Combate e 1 em Reflexo. Sem armadura e escudo, usa 10 + Destreza + (Bônus de Classe − 1) + adicionais na CA.',
+    famosos: []
+  },
   Lutador: {
     desc: 'Luta de mãos nuas e transforma cada soco certo em Embalo, controle e poder de combate.',
     dadoVida: '1d10', dadoVidaNum: 10,
@@ -698,6 +717,38 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Monge: {
+    secoes: [
+      {
+        titulo: 'DADO DE PUNHO E INÉRCIA',
+        tabela: [
+          ['Nível', 'Dado de Punho', 'Inércia máxima'],
+          ['1–4', '1d4', 'Bônus de Classe + 1'],
+          ['5–8', '1d6', 'Bônus de Classe + 1'],
+          ['9–12', '1d8', 'Bônus de Classe + 1'],
+          ['13–16', '1d10', 'Bônus de Classe + 1'],
+          ['17–20', '1d12', 'Bônus de Classe + 1'],
+        ]
+      },
+      {
+        titulo: 'REAÇÕES E DESCARGA',
+        texto: 'A Inércia sobe ao defender bem, ao Contra-atacar acertadamente ou ao Respirar. Começa em 1 por combate e zera ao fim da luta.',
+        lista: [
+          'Descarga paga até 1 dado por ponto de Inércia, limitado pelo Bônus de Classe por golpe.',
+          'Reação Fluida permite uma reação especial adicional por rodada.',
+          'Manobra Encaixada aplica efeitos de Derrubar, Empurrar, Desarmar ou Distração.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Contragolpe — devolve dano e estende reações.',
+          'Pontos Vitais — enfraquece o corpo e atinge pontos internos.',
+          'Mestre — ensina aliados e defende o grupo.'
+        ]
+      }
+    ]
+  },
   Lutador: {
     secoes: [
       {
