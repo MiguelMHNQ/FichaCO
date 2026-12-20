@@ -100,6 +100,25 @@ function fecharPopupInfoClasse() {
   document.getElementById('popupInfoClasse').classList.remove('aberto');
 }
 
+function definirAfinidadeFeiticeiro(tipo) {
+  estado.afinidadeFeiticeiro = tipo || null;
+  if (tipo) estado.ressonanciaFeiticeiro = { Elemental: tipo === 'Elemental', Organica: tipo === 'Organica', Mistica: tipo === 'Mistica' };
+  salvarEstado();
+  sincronizarPersonagem();
+  renderFicha();
+}
+
+function alterarPontoRessonancia(tipo, delta) {
+  estado.ressonanciaFeiticeiro ||= { Elemental: false, Organica: false, Mistica: false };
+  const atual = estado.ressonanciaFeiticeiro[tipo] === true;
+  estado.ressonanciaFeiticeiro[tipo] = delta > 0 ? true : false;
+  if (atual !== estado.ressonanciaFeiticeiro[tipo]) {
+    salvarEstado();
+    sincronizarPersonagem();
+    renderFicha();
+  }
+}
+
 function fecharPopupAtributo() {
   document.getElementById('popupAtributo').classList.remove('aberto');
 }
@@ -167,7 +186,8 @@ function abrirPopupCaminho() {
   titulo.textContent = 'Escolher Caminho';
   lista.innerHTML = caminhos.map(nome => {
     const ativo     = estado.caminho === nome;
-    const bloqueado = estado.nivel < 6 && !ativo;
+    const nivelCaminho = estado.classe === 'Feiticeiro' ? 5 : 6;
+    const bloqueado = estado.nivel < nivelCaminho && !ativo;
     return `<div class="item-linha${ativo ? ' ativo' : ''}" style="${bloqueado ? 'opacity:0.4;cursor:default;' : 'cursor:pointer;'}" onclick="${bloqueado ? '' : `escolherCaminho('${nome}')`}">
       <div style="font-size:0.85rem;">${nome} ${ativo ? '✔' : ''}</div>
       <div style="font-size:0.7rem;color:#666;margin-top:2px;">Benefícios: ${dados.caminhos[nome].proficiencias}</div>
@@ -181,7 +201,8 @@ function abrirPopupCaminho() {
 }
 
 function escolherCaminho(nome) {
-  if (nome !== null && estado.nivel < 6) return;
+  const nivelCaminho = estado.classe === 'Feiticeiro' ? 5 : 6;
+  if (nome !== null && estado.nivel < nivelCaminho) return;
   estado.caminho = nome;
   salvarEstado();
   fecharPopupCT();
@@ -200,7 +221,7 @@ function temVersatilidadeBardo() {
 function obterListaTalentos() {
   const lista = [...(TALENTOS[estado.classe] || []), ...TALENTOS_GERAIS];
   if (!temVersatilidadeBardo()) return lista;
-  const proibidas = new Set(['Bardo', 'Obscuro', 'Feitiçeiro', 'Sonoriante', 'Aspectomante', 'Mago']);
+  const proibidas = new Set(['Bardo', 'Obscuro', 'Feiticeiro', 'Sonoriante', 'Aspectomante', 'Mago']);
   Object.entries(TALENTOS).forEach(([classe, talentos]) => {
     if (proibidas.has(classe)) return;
     talentos.forEach(t => lista.push({

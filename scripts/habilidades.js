@@ -110,6 +110,52 @@ HABILIDADES.Bardo = {
   }
 };
 
+HABILIDADES.Feiticeiro = {
+  base: [
+    { nome: 'Magia Inata', nivel: 1, desc: 'Conjura magias dos capítulos Elemental, Orgânica e Mística sem grimório. Usa Vontade no lugar de Arcanismo e soma o bônus de Carisma uma vez ao dano mágico. Conhece 3 magias no nível 1, 9 no nível 18, até o Volume 7.', acao: 'Passiva' },
+    { nome: 'Ressonância', nivel: 1, desc: 'Escolha uma Afinidade no nível 1: seu Ponto começa aceso em todo combate. Conjurar Volumes acende Pontos Elemental, Orgânica ou Mística; ao completar os três, dispara uma Convergência de 3 Dados de Surto sem ação ou PE, centrada no alvo ou ponto da magia, ou em você se for pessoal.', acao: 'Passiva' },
+    { nome: 'Faísca Inata', nivel: 1, pe: 1, desc: 'Ação Padrão, 1 PE, alcance 12m. Ataque mágico 1d20 + Vontade contra a CA; acerto causa 1 Dado de Surto + bônus de Carisma do dano ligado à Afinidade. Não acende ou apaga Pontos.', acao: 'Ação Padrão' },
+    { nome: 'Esgotar a Fonte', nivel: 2, desc: '1 vez por turno, ao pagar uma magia ou habilidade, pode pagar até metade do custo em PV na troca de 2 PV por 1 PE. Nunca reduz seus PV abaixo de 1; PV temporários e RD não reduzem esse custo.', acao: 'Passiva' },
+    { nome: 'Inflexão', nivel: 3, pe: 2, uso: '1 vez por turno', desc: 'Ação Livre ao conjurar. Escolha Alcançar (sobe uma faixa, máximo Longo), Dividir (segunda criatura a até 3m; divide os dados de dano e mantém condições), ou Firmar (+2 na CD ou no ataque mágico).', acao: 'Ação Livre' },
+    { nome: 'Escoar', nivel: 5, desc: 'Reação antes do resultado de ataque ou salvaguarda contra você. Gaste 1 ou 2 Pontos acesos para reduzir dano em 1 Dado de Surto por Ponto + bônus de Carisma, mesmo se passar ou errar. Não dispara Convergência.', acao: 'Reação' },
+    { nome: 'Fusão Instintiva', nivel: 7, uso: '1 vez por descanso curto', desc: 'Ação Padrão que conjura duas magias de tipos diferentes. Paga a soma dos custos +2 PE e a soma dos Volumes não pode exceder seu Volume máximo +1. Ambas acendem Pontos e podem disparar Convergência.', acao: 'Ação Padrão' },
+    { nome: 'Fôlego da Convergência', nivel: 9, desc: 'Sempre que sua Convergência dispara, recupera PE igual ao Bônus de Classe, até o máximo.', acao: 'Passiva' },
+    { nome: 'Último Surto', nivel: 12, uso: '1 vez por descanso longo', desc: 'Reação quando um ataque ou efeito reduziria você a 0 PV: fica com 1 PV, ganha 3 Dados de Surto em PV temporários e dispara uma Convergência centrada em você com raio de 4,5m, sem alterar os Pontos.', acao: 'Reação' },
+  ],
+  caminhos: {
+    'Cataclismo': {
+      proficiencias: 'Convergência ampliada em dano, deslocamento e ruína',
+      habs: [
+        { nome: 'Detonação', nivel: 6, desc: 'Sua Convergência passa para 4 Dados de Surto e raio de 4,5m. Na falha, empurra o alvo 3m e deixa Desprevenido até sofrer um ataque. Sempre que uma Convergência disparar, sofre 1 Dado de Surto de dano arcano; RD não vale e nunca pode deixar você abaixo de 1 PV.', acao: 'Passiva' },
+        { nome: 'Rastro de Ruína', nivel: 9, desc: 'Cada área de sua Convergência vira ruína por 2 rodadas: terreno difícil para inimigos e dano de 1 Dado de Surto sem salvaguarda a quem começa o turno nela. Só existe uma área em ruínas por vez.', acao: 'Passiva' },
+        { nome: 'Sobrecarga', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação Padrão em ponto a 18m. Libera Convergência de 6 Dados de Surto em raio de 4,5m, mesmo sem Tríade. Pontos não mudam e o Retorno vale.', acao: 'Ação Padrão' },
+        { nome: 'Terra Arrasada', nivel: 17, desc: 'Na falha da salvaguarda da Convergência, o alvo fica Enfraquecido até o fim do próximo turno e a Convergência ignora resistências.', acao: 'Passiva' },
+        { nome: 'Cataclismo', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa, longo 36m, círculo de 12m. Reflexos contra sua CD: falha sofre 12d12 arcano e fica Caído e Enfraquecido até o fim do próximo turno; sucesso sofre metade sem condições. Ruína por 3 rodadas e Retorno em dobro.', acao: 'Ação Completa' },
+      ]
+    },
+    'Maré': {
+      proficiencias: 'Convergência voltada a proteção e recuperação',
+      habs: [
+        { nome: 'Maré Cheia', nivel: 6, desc: 'Ao disparar a Convergência, escolha Quebra-mar (efeito normal) ou Maré (não causa dano nem salvaguarda; surge em você e concede 2 Dados de Surto em PV temporários a aliados a até 6m).', acao: 'Passiva' },
+        { nome: 'Vazante', nivel: 9, desc: 'Escoar pode proteger um aliado a até 9m. Gaste os Pontos antes do resultado e o aliado recebe a redução de dano: 1 Dado de Surto por Ponto + bônus de Carisma.', acao: 'Passiva' },
+        { nome: 'Maré Alta', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação Padrão por 4 turnos. Você e aliados a até 9m recebem RD 3 contra todo dano e recuperam 1d8 PV no início de cada turno. A maré some se você ficar Inconsciente.', acao: 'Ação Padrão', duracao: '4 turnos' },
+        { nome: 'Último Fôlego', nivel: 17, pe: 16, uso: '1 vez por descanso longo', desc: 'Reação a 12m contra aliado que acabou de cair a 0 PV. Ele volta com 4 Dados de Surto + bônus de Carisma em PV e perde 1 condição negativa à escolha. Não revive mortos permanentes.', acao: 'Reação' },
+        { nome: 'Oceano Interior', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa por 3 turnos. Você e aliados a até 15m recebem RD 5 e recuperam 3d8 PV no início de cada turno. No início dos seus turnos, uma Convergência Maré dispara sozinha, sem Pontos.', acao: 'Ação Completa', duracao: '3 turnos' },
+      ]
+    },
+    'Distorção': {
+      proficiencias: 'Controle de espaço, movimento e tempo',
+      habs: [
+        { nome: 'Convergência Gravitacional', nivel: 6, desc: 'Alvos que falhem na salvaguarda da Convergência são puxados até 3m ao centro e ficam com metade do deslocamento até o fim do próximo turno. Quem passa sofre apenas metade do dano, sem efeito.', acao: 'Passiva' },
+        { nome: 'Passo Dobrado', nivel: 9, pe: 2, uso: '1 vez por turno', desc: 'Ação de Movimento, alcance 6m. Teleporte a espaço livre que possa ver sem ataques de oportunidade. No turno em que sua Convergência disparar, custa ação Livre e 0 PE.', acao: 'Ação de Movimento' },
+        { nome: 'Ponto de Singularidade', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação Padrão em ponto a 18m com raio de 6m. Vigor contra sua CD: falha puxa 6m, causa 4d8 impacto e Agarrado até o início do próximo turno; sucesso puxa 3m e causa metade sem Agarrado.', acao: 'Ação Padrão' },
+        { nome: 'Instante Perdido', nivel: 17, pe: 16, uso: '1 vez por descanso longo', desc: 'Ação Padrão a 18m. Vontade contra sua CD: falha perde o próximo turno inteiro; sucesso perde apenas Reação até o início do próximo turno. Chefes com ND maior que seu nível −2 só perdem ação Padrão e reação.', acao: 'Ação Padrão' },
+        { nome: 'Fim do Tempo', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa em inimigos a até 15m. Vontade contra sua CD: falha fica Paralisado até o fim do próximo turno; sucesso perde reação e ação bônus. Chefes com ND maior que seu nível −2 ficam Imóveis e perdem a ação Padrão.', acao: 'Ação Completa' },
+      ]
+    }
+  }
+};
+
 HABILIDADES.Mago = {
   base: [
     { nome: 'Grimório Arcano', nivel: 1, desc: 'Seu grimório comporta Arcanismo + nível magias anotadas. Você só pode conjurar magias transcritas e traduzidas nele; transcrever uma magia leva 2 horas menos seu bônus de Arcanismo.', acao: 'Passiva' },
@@ -647,6 +693,9 @@ HABILIDADES.Ladino = {
 
 // ===== TRUQUES =====
 const TRUQUES = {
+  Feiticeiro: [
+    { nome: 'Faísca Inata', desc: 'Ação Padrão, 1 PE, alcance 12m. Ataque mágico 1d20 + Vontade contra a CA; acerto causa 1 Dado de Surto + bônus de Carisma do tipo ligado à Afinidade. Não acende Pontos.' }
+  ],
   Obscuro: [
     { nome: 'Sussuro na parede', desc: 'Esconde uma mensagem na sombra de uma superfície. Qualquer criatura que tocar essa sombra pode ouvir a mensagem.' },
     { nome: 'Olhar pela Sombra', desc: 'Observa através da sombra de um objeto ou criatura dentro do alcance, desde que exista sombra contínua entre você e ela.' },
@@ -675,6 +724,19 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Feiticeiro: [
+    { nome: 'Ponto de Partida', desc: 'No início de cada combate, começa com 2 Pontos acesos: o da Afinidade e outro à sua escolha.' },
+    { nome: 'Faísca Afiada', desc: 'A Faísca Inata usa o Dado de Surto do nível seguinte e seu alcance sobe para 18m.' },
+    { nome: 'Inflexão Barata', desc: 'Inflexão custa 1 PE. Uma vez por combate, pode usá-la duas vezes no mesmo turno.' },
+    { nome: 'Magia Reserva', desc: 'Conhece +1 magia de Volume até seu máximo menos 1, mínimo 1.' },
+    { nome: 'Sangue Quente', desc: 'Esgotar a Fonte troca 3 PV por 2 PE, em vez de 2 PV por 1 PE, e o limite sobe de metade para dois terços do custo.' },
+    { nome: 'Contra-Surto', desc: 'Escoar devolve 2 PE por Ponto gasto.' },
+    { nome: 'Convergência Firme', desc: 'A CD da salvaguarda da Convergência sobe em 2 e seu raio aumenta em 1,5m.' },
+    { nome: 'Fusão Veloz', desc: 'Fusão Instintiva não custa os 2 PE extras e a soma dos Volumes pode passar 1 ponto além do limite.' },
+    { nome: 'Casca de Cinzas', desc: 'Restrito ao Cataclismo: o dano do Retorno é reduzido pela metade, arredondado para baixo.' },
+    { nome: 'Maré Funda', desc: 'Restrito à Maré: o modo Maré concede 3 Dados de Surto em PV temporários, em vez de 2.' },
+    { nome: 'Passo Longo', desc: 'Restrito à Distorção: Passo Dobrado teleporta até 9m e pode levar 1 aliado adjacente.' }
+  ],
   Paladino: [
     { nome: 'Voto Firme', desc: 'O primeiro Voto de cada cena não custa PE.' },
     { nome: 'Perdão', desc: '1 vez por descanso curto, ao quebrar ou abandonar um Voto, evita a Quebra: perde só a Graça, sem dano ou perda de Reação.' },
@@ -799,7 +861,7 @@ const TALENTOS = {
     { nome: 'Remix de Cura', desc: 'Canção de Cura recebe +1d6 PV para os alvos na área.', evo: 'O dado adicional muda para +1d8 PV.', evoNivel: 10 },
     { nome: 'Caixa de Som', desc: 'Habilidades que afetam área recebem +3m de área de efeito.', evo: 'O bônus aumenta para +4,5m de área de efeito.', evoNivel: 10 },
     { nome: 'Coral Potente', desc: 'Escolha duas constâncias com aptidão. Você e aliados a até 4,5m recebem +2 em testes feitos à base dessas constâncias.' },
-    { nome: 'Versatilidade', desc: 'Aprenda um talento de outra classe (exceto Aspectomante, Sonoriante, Obscuro, Feitiçeiro e Mago).' },
+    { nome: 'Versatilidade', desc: 'Aprenda um talento de outra classe (exceto Aspectomante, Sonoriante, Obscuro, Feiticeiro e Mago).' },
     { nome: 'Interrompendo Roteiro', desc: 'Habilidades que utilizam ação bônus agora podem ser utilizadas fora do seu turno.' },
   ],
   Obscuro: [

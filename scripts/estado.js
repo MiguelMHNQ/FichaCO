@@ -24,6 +24,8 @@ function criarEstadoInicial() { return {
   truques: [],
   magiasGrimorio: [],
   grimorioInicializado: false,
+  afinidadeFeiticeiro: null,
+  ressonanciaFeiticeiro: { Elemental: false, Organica: false, Mistica: false },
   artesDaEspada: [],
   caminhoEspada: [],
   nomePersonagem: ''
@@ -397,6 +399,25 @@ const CLASSES_PREVIEW = {
     especificacoes: 'Começa com um grimório e escolhe 3 magias de volume 1. O limite de magias anotadas é Arcanismo + nível. Só pode conjurar magias transcritas e traduzidas no grimório; transcrever uma magia leva 2 horas menos o bônus de Arcanismo. Magias controladas podem ser guardadas: limite de 1 + modificador de Inteligência, lançando até uma por ação bônus. Dano mágico pode somar Inteligência.',
     famosos: []
   },
+  Feiticeiro: {
+    desc: 'Conjura a partir de uma Fonte inata, alternando Elemental, Orgânica e Mística até disparar uma Convergência gratuita.',
+    dadoVida: '1d8', dadoVidaNum: 8,
+    vidaBase: 8, vidaAtributo: 'Vigor',
+    vidaInicial: '8 + Vigor',
+    vidaNivel: '1d8 (ou 5) + Vigor',
+    energiaInicial: 'Atributo de Carisma + Atributo de Vigor',
+    energiaNivel: 'Bônus de classe + Atributo de Carisma',
+    energiaAtributos: ['Carisma', 'Vigor'],
+    energiaNivelAtributo: 'Carisma',
+    constanciasFixas: ['Vontade', 'Arcanismo'],
+    constanciasEscolha: ['Persuasão', 'Intimidação', 'Enganação', 'Atuação', 'Intuição', 'Percepção', 'Reflexo', 'Constituição'],
+    constanciasEscolhaQtd: 2,
+    conhecimento: ['Armas simples'],
+    familiaridade: [],
+    armaduras: ['Leves'],
+    especificacoes: 'CD de Feiticeiro: 8 + CS de Vontade + Bônus de Classe. Usa Vontade no lugar de Arcanismo nos ataques mágicos e na CD das magias. Não usa grimório e conhece poucas magias, até o Volume 7.',
+    famosos: []
+  },
   Druida: {
     desc: 'Cultiva Sementes que crescem durante o combate e transformam natureza, aliados e feras em poder vivo.',
     dadoVida: '1d8', dadoVidaNum: 8,
@@ -736,6 +757,39 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Feiticeiro: {
+    secoes: [
+      {
+        titulo: 'RESSONÂNCIA E SURTO',
+        tabela: [
+          ['Nível', 'Dado de Surto', 'Convergência'],
+          ['1–4', '1d4', '3d4'],
+          ['5–8', '1d6', '3d6'],
+          ['9–12', '1d8', '3d8'],
+          ['13–16', '1d10', '3d10'],
+          ['17–20', '1d12', '3d12']
+        ],
+        texto: 'Cada magia de Volume 1 ou maior acende o Ponto do seu tipo. Quando os três tipos estão acesos, a Tríade dispara uma Convergência gratuita.'
+      },
+      {
+        titulo: 'MAGIA INATA',
+        lista: [
+          'Conhece 3 magias no nível 1 e 9 no nível 18.',
+          'Volume máximo: 1 no nível 1 e 7 no nível 18.',
+          'Cada Descanso longo permite trocar 1 magia pelo mesmo Volume ou menor.',
+          'Custos: Volume 1 2 PE, 2 4 PE, 3 6 PE, 4 10 PE, 5 14 PE, 6 18 PE e 7 24 PE.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Cataclismo — dano ampliado, ruína e empurrão.',
+          'Maré — proteção, cura temporária e suporte.',
+          'Distorção — teleporte, gravidade e controle do tempo.'
+        ]
+      }
+    ]
+  },
   Paladino: {
     secoes: [
       {

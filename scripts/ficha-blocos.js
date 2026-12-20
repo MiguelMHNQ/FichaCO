@@ -200,6 +200,21 @@ function blocoVitalidadeFicha(){
       ${estado.classe === 'Lutador' ? (() => { const embaloMax = calcularEmbaloMax(); const inicial = calcularEmbaloInicial(); const salvo = parseInt(sessionStorage.getItem('fragmentados_embalo'), 10); const embaloAtual = Number.isFinite(salvo) ? Math.min(embaloMax, salvo) : inicial; sessionStorage.setItem('fragmentados_embalo', embaloAtual); return `<div style="margin-top:20px;padding-top:16px;border-top:1px solid #2a2535;"><div style="font-size:0.7rem;letter-spacing:2px;color:var(--cor-principal);margin-bottom:10px;">EMBALO</div><div style="display:flex;align-items:center;gap:10px;"><button class="c-btn" onclick="alterarEmbalo(-1)">−</button><span id="embaloAtual" style="font-size:1.6rem;color:var(--cor-texto);min-width:40px;text-align:center;">${embaloAtual}</span><button class="c-btn" onclick="alterarEmbalo(1)">+</button></div><div style="font-size:0.7rem;color:#555;margin-top:6px;">Máx neste nível: <span style="color:var(--cor-principal);">${embaloMax}</span></div></div>`; })() : ''}
       ${estado.classe === 'Monge' ? (() => { const inerciaMax = calcularInerciaMax(); const inicial = calcularInerciaInicial(); const salvo = parseInt(sessionStorage.getItem('fragmentados_inercia'), 10); const inerciaAtual = Number.isFinite(salvo) ? Math.min(inerciaMax, salvo) : inicial; sessionStorage.setItem('fragmentados_inercia', inerciaAtual); return `<div style="margin-top:20px;padding-top:16px;border-top:1px solid #2a2535;"><div style="font-size:0.7rem;letter-spacing:2px;color:var(--cor-principal);margin-bottom:10px;">INÉRCIA</div><div style="display:flex;align-items:center;gap:10px;"><button class="c-btn" onclick="alterarInercia(-1)">−</button><span id="inerciaAtual" style="font-size:1.6rem;color:var(--cor-texto);min-width:40px;text-align:center;">${inerciaAtual}</span><button class="c-btn" onclick="alterarInercia(1)">+</button></div><div style="font-size:0.7rem;color:#555;margin-top:6px;">Máx neste nível: <span style="color:var(--cor-principal);">${inerciaMax}</span></div></div>`; })() : ''}
       ${estado.classe === 'Paladino' ? (() => { const dv = calcularDadoVoto(); const voto = sessionStorage.getItem('fragmentados_voto') || ''; return `<div style="margin-top:20px;padding-top:16px;border-top:1px solid #2a2535;"><div style="font-size:0.7rem;letter-spacing:2px;color:var(--cor-principal);margin-bottom:10px;">VOTO ATIVO</div><select onchange="definirVotoAtivo(this.value)" style="width:100%;background:#15121e;border:1px solid #3a3550;color:var(--cor-texto);padding:6px;border-radius:4px;"><option value="" ${voto?'':'selected'}>Nenhum</option><option value="Escudo" ${voto==='Escudo'?'selected':''}>Voto do Escudo</option><option value="Lamina" ${voto==='Lamina'?'selected':''}>Voto da Lâmina</option><option value="Penitencia" ${voto==='Penitencia'?'selected':''}>Voto da Penitência</option></select><div style="font-size:0.7rem;color:#555;margin-top:6px;">Dado de Voto: <span style="color:var(--cor-principal);">${dv}</span></div></div>`; })() : ''}
+      ${estado.classe === 'Feiticeiro' ? (() => {
+        estado.ressonanciaFeiticeiro ||= { Elemental: false, Organica: false, Mistica: false };
+        const tipos = [['Elemental','Elemental'],['Organica','Orgânica'],['Mistica','Mística']];
+        return `<div style="margin-top:20px;padding-top:16px;border-top:1px solid #2a2535;">
+          <div style="font-size:0.7rem;letter-spacing:2px;color:var(--cor-principal);margin-bottom:10px;">RESSONÂNCIA</div>
+          <select onchange="definirAfinidadeFeiticeiro(this.value)" style="width:100%;background:#15121e;border:1px solid #3a3550;color:var(--cor-texto);padding:6px;border-radius:4px;margin-bottom:8px;">
+            <option value="" ${estado.afinidadeFeiticeiro?'':'selected'}>Escolher Afinidade</option>
+            ${tipos.map(([valor,label])=>`<option value="${valor}" ${estado.afinidadeFeiticeiro===valor?'selected':''}>${label}</option>`).join('')}
+          </select>
+          ${tipos.map(([tipo,label])=>{
+            const ativo = estado.ressonanciaFeiticeiro[tipo] === true;
+            return `<div style="display:flex;align-items:center;justify-content:space-between;margin:5px 0;font-size:0.75rem;"><span>${ativo?'✦':'◇'} ${label}</span><div><button class="c-btn" style="width:auto;padding:1px 7px;" onclick="alterarPontoRessonancia('${tipo}',-1)">−</button><button class="c-btn" style="width:auto;padding:1px 7px;margin-left:4px;" onclick="alterarPontoRessonancia('${tipo}',1)">+</button></div></div>`;
+          }).join('')}
+        </div>`;
+      })() : ''}
     </div>`;
 
   // --- HABILIDADES ---
@@ -282,12 +297,13 @@ function blocoHabilidadesFicha({info,bc}){
 
     // Badge caminho (superior direito)
     const caminhos = Object.keys(dados.caminhos || {});
-    const podeEscolherCaminho = estado.nivel >= 6 && !estado.caminho && caminhos.length > 0;
+    const nivelCaminho = estado.classe === 'Feiticeiro' ? 5 : 6;
+    const podeEscolherCaminho = estado.nivel >= nivelCaminho && !estado.caminho && caminhos.length > 0;
     const caminhoBadge = estado.caminho
       ? `<span class="hab-badge hab-badge-caminho" onclick="abrirPopupCaminho()" title="Caminho escolhido">⚔ ${escaparHTML(estado.caminho)}</span>`
       : podeEscolherCaminho
         ? `<span class="hab-badge hab-badge-escolher" onclick="abrirPopupCaminho()">⚔ Escolher Caminho</span>`
-        : `<span class="hab-badge hab-badge-bloqueado" title="Disponível no nível 6">⚔ Nv 6</span>`;
+        : `<span class="hab-badge hab-badge-bloqueado" title="Disponível no nível ${nivelCaminho}">⚔ Nv ${nivelCaminho}</span>`;
 
     // Badge talentos (superior esquerdo)
     const maxTalentos = slotsDisponiveis();
