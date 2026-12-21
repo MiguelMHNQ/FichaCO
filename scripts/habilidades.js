@@ -639,6 +639,51 @@ HABILIDADES.Lutador = {
   }
 };
 
+HABILIDADES.Apostador = {
+  base: [
+    { nome: 'Tudo ou Nada', nivel: 1, desc: 'No início do combate ou cena de risco, dê as cartas e forme sua Mão: 3 Cartas (1–4), 4 (5–9), 5 (10–14) ou 6 (15–20). Sorteie o Naipe pelo objeto de aposta: baralho, Uno, moedas ou 1d4 sem objeto. Você pode jogar 1–3 Cartas iguais: Lâmina soma N Dados de Carta ao dano de um acerto; Escudo reduz N × (1 Dado de Carta + 2) antes do resultado de um ataque a até 3m; Truque obriga Vontade contra sua CD e causa desvantagem na próxima rolagem, Dupla perde Reação e Trinca fica Atordoado; Fortuna rerrola até N d20 desta rodada de você ou aliados a até 9m. Trinca compra 1 Carta. Comprar custa Ação Bônus e 1 PE.', acao: 'Livre / Bônus', evo: 'Dado de Carta: 1d4 (1–4), 1d6 (5–9), 1d8 (10–14), 1d10 (15–20).' },
+    { nome: 'Mão na Manga', nivel: 1, desc: '1 vez por turno, como Ação Bônus, saque uma adaga, Shuriken, poção, munição ou bomba pequena e use na mesma ação. Arma de arremesso usa Prestidigitação no lugar de Pontaria e causa só os dados da arma, sem bônus de atributo. Consumíveis são usados na hora.', acao: 'Ação Bônus', uso: '1 vez por turno' },
+    { nome: 'Aposta Sedutora', nivel: 2, pe: 2, desc: 'Ação Padrão, alcance 12m. Uma criatura que veja você faz Vontade contra sua CD. Falha: no turno dela só pode atacar ou usar habilidades ofensivas contra você, se conseguir alcançá-lo. Duração até o fim do próximo turno dela. Enquanto durar, cada ataque dela contra você que errar compra 1 Carta, máximo 1 por turno dela. Não funciona em criaturas sem mente.', acao: 'Ação Padrão', uso: 'Até o fim do próximo turno' },
+    { nome: 'Sorte de Principiante', nivel: 3, pe: 2, desc: 'Reação após ver o dado; 1 vez por turno. Ao tirar 1 natural em um d20 seu, trate como natural 10 e não sofra Desastre. Você compra 1 Carta.', acao: 'Reação', uso: '1 vez por turno' },
+    { nome: 'Dobrar a Aposta', nivel: 5, pe: 4, desc: 'Ao acertar um ataque, Ação Livre 1 vez por turno. Depois do dano, role novamente todos os dados de dano da arma e some ao total; bônus fixos não são somados outra vez. Se o segundo total for menor, você sofre a diferença como dano psíquico. Cobrir anula esse dano.', acao: 'Ação Livre', uso: '1 vez por turno' },
+    { nome: 'Blefe de Ouro', nivel: 7, pe: 6, desc: 'Ação Padrão, alcance 12m. Uma criatura que entenda você faz salvaguarda de Inteligência contra sua CD. Pode jogar 1 Carta de Truque junto, sem gastar sua jogada do turno, e ela faz o teste com desvantagem. Falha: acredita na mentira e fica Hesitante por 2 turnos, ou 1 minuto fora de combate até ver prova contrária.', acao: 'Ação Padrão', duracao: '2 turnos / 1 minuto' },
+    { nome: 'Apostador Nato', nivel: 9, desc: 'Reação 1 vez por Descanso longo. Quando um ataque levaria você a 0 PV, diga 1 ou 2 e role 1d2. Acerto mantém você com 1 PV. Erro sofre o golpe normalmente; Cobrir custa 2 Cartas e permite rolar 1d2 novamente, valendo o novo resultado.', acao: 'Reação', uso: '1 vez por descanso longo' },
+    { nome: 'Jackpot', nivel: 12, desc: 'Passiva, 1 vez por turno. Ao tirar 19 ou 20 natural em um ataque ou salvaguarda, recupere 1d6 PE e compre 1 Carta.', acao: 'Passiva', uso: '1 vez por turno' }
+  ],
+  caminhos: {
+    'Roleta Russa': {
+      proficiencias: 'Aposta alto, ganha alto e paga o risco',
+      habs: [
+        { nome: 'Tambor Cheio', nivel: 6, desc: 'Antes de atacar, descarte 1–3 Cartas (4 no nível 13, 5 no nível 17). Se acertar, causa +1d8 por Carta descartada. Risco: margem crítica passa a 1 até o número de Cartas; nessa faixa o ataque erra e você sofre os dados extras como dano balístico. Cobrir descarta 1 Carta adicional e anula o dano, mas não o erro.', acao: 'Ação Livre' },
+        { nome: 'Aposta de Sangue', nivel: 9, desc: 'Ação Bônus até o fim do turno. Sacrifique até 20 PV, nunca abaixo de 1 PV. Para cada 5 PV sacrificados, o próximo ataque ganha +1 no acerto e +1d6 de dano. Sacrificar 10 PV ou mais compra 1 Carta. O PV sacrificado ignora resistência.', acao: 'Ação Bônus' },
+        { nome: 'Sorte Grande', nivel: 13, desc: 'A margem de crítico das suas armas vira 18–20. Ao causar crítico, 1 vez por turno, compre 1 Carta e faça 1 ataque adicional livre contra alvo ao seu alcance, causando só os dados da arma sem bônus de habilidade.', acao: 'Passiva', uso: '1 vez por turno' },
+        { nome: 'All In', nivel: 17, pe: 16, desc: 'Ação Bônus, 1 vez por combate, até o início do próximo turno. Sua CA vira 10, perde todas as reações e neste turno seus ataques têm vantagem e ignoram RD físico. Faça 3 jogadas: Lâmina, Truque e Fortuna com as Cartas disponíveis. Escudo não funciona. Não existe Cobrir.', acao: 'Ação Bônus', uso: '1 vez por combate', duracao: 'Até o próximo turno' },
+        { nome: 'Roleta do Destino', nivel: 20, desc: 'Ação Padrão, alcance 18m, 1 vez por Descanso longo. Sem ataque, role 1d6: 1 causa 3d10 psíquico e nada ao alvo; 2–3 causa 6d12; 4–5 causa 8d12 e Vigor contra sua CD para Atordoar até o próximo turno; 6 causa 10d12 e Atordoado sem salvaguarda, recupera 3d10 PV e 20 PE. Dano ignora resistências. Cobrir descarta 1 Carta: se cair 1, role o d6 novamente.', acao: 'Ação Padrão', uso: '1 vez por descanso longo' }
+      ]
+    },
+    'Trapaceiro': {
+      proficiencias: 'Carrega o dado, muda o palpite e rouba a sorte',
+      habs: [
+        { nome: 'Moeda Viciada', nivel: 6, pe: 2, desc: 'Reação antes do resultado de um ataque físico contra você: declare par ou ímpar e compare com o d20 natural. Acerto: o ataque erra e, se o atacante estiver ao seu alcance, você faz contra-ataque com vantagem. Erro (Risco): o ataque acerta automaticamente; Cobrir resolve o ataque normalmente contra sua CA.', acao: 'Reação' },
+        { nome: 'Mãos Leves', nivel: 9, pe: 4, desc: 'Ação Bônus, alcance 4,5m. Teste oposto Prestidigitação contra Percepção do alvo. Sucesso: pega 1 item visível não empunhado ou a arma secundária; compra 1 Carta. Falha: nada acontece e o alvo percebe.', acao: 'Ação Bônus', uso: '1 vez por turno' },
+        { nome: 'O Azar é Teu', nivel: 13, pe: 6, desc: 'Reação alcance 9m, 1 vez por rodada. Após inimigo acertar você ou aliado ou passar em salvaguarda, obrigue-o a rolar o d20 novamente. Vale o segundo resultado. Se o efeito falhar ou o ataque errar, você compra 1 Carta.', acao: 'Reação', uso: '1 vez por rodada' },
+        { nome: 'Roubar a Sorte', nivel: 17, desc: 'Reação alcance 12m, 1 vez por cena. Quando um inimigo visto tirar 19 ou 20 natural, vire o dado em 1 natural e aplique o Desastre −10. Seu próximo ataque neste turno ou no próximo ganha +10 no resultado como natural 20, sem crítico. Complete sua Mão.', acao: 'Reação', uso: '1 vez por cena' },
+        { nome: 'A Casa Ganha Sempre', nivel: 20, desc: 'Ação Completa, raio 15m, 3 turnos, 1 vez por Descanso longo. Inimigos na área fazem Vontade contra sua CD. Falha: desvantagem em ataques e salvaguardas pela duração. Sucesso: não sofre. Pagar a banca permite ignorar uma desvantagem por rolada pagando 10 PV ou 10 PE; você recupera 5 PV ou PE, à sua escolha.', acao: 'Ação Completa', uso: '1 vez por descanso longo', duracao: '3 turnos' }
+      ]
+    },
+    'Crupiê': {
+      proficiencias: 'Entrega Cartas aos aliados e transforma o grupo em uma mesa',
+      habs: [
+        { nome: 'Distribuir', nivel: 6, pe: 2, desc: 'Ação Bônus, alcance 6m. Entregue 1 Carta da sua Mão a um aliado. Ele a guarda até o fim do combate e pode jogá-la como ação livre no turno dele ou reação 1 vez por rodada, usando seu Dado de Carta e sua CD. Cada aliado guarda 1 Carta.', acao: 'Ação Bônus' },
+        { nome: 'Banca', nivel: 9, pe: 8, desc: 'Ação Padrão, alcance 9m, 1 vez por combate. Sorteie uma Carta para cada aliado sem Carta na área e entregue-a com as regras de Distribuir.', acao: 'Ação Padrão', uso: '1 vez por combate' },
+        { nome: 'Cartas Marcadas', nivel: 13, desc: 'Passiva. Cartas distribuídas valem como +1 na jogada (N máximo 3). Ao dar uma Carta, pague 4 PE para escolher o Naipe em vez de sortear.', acao: 'Passiva' },
+        { nome: 'Pote Comum', nivel: 17, pe: 16, desc: 'Ação Padrão, raio 12m, 3 turnos, 1 vez por Descanso curto. Você e aliados da área podem fazer cada Carta jogada valer como qualquer Naipe à escolha de quem joga. Cada aliado compra 1 Carta no início do turno dele se não tiver uma.', acao: 'Ação Padrão', uso: '1 vez por descanso curto', duracao: '3 turnos' },
+        { nome: 'Mão Perfeita', nivel: 20, desc: 'Ação Completa, raio 12m, 3 turnos, 1 vez por Descanso longo. Você e aliados na área podem jogar 1 Carta por turno como Trinca (N 3), sem gastar Cartas adicionais.', acao: 'Ação Completa', uso: '1 vez por descanso longo', duracao: '3 turnos' }
+      ]
+    }
+  }
+};
+
 HABILIDADES.Ladino = {
   base: [
     { nome: 'Golpe Furtivo', nivel: 1, desc: 'Ao acertar ataque com arma Leve, de disparo ou arremesso contra criatura em Abertura, causa +1 Dado de Brecha do mesmo tipo da arma. Vale 1 vez por turno, inclusive contra-ataques. Em crítico, os dados contam como dados de dano da arma.', acao: 'Passiva', evo: 'O Dado de Brecha escala: 1d6 (1–4), 2d6 (5–8), 3d6 (9–12), 4d6 (13–16) e 5d6 (17–20).' },
@@ -724,6 +769,16 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Apostador: [
+    { nome: 'Baralho Fundo', desc: 'Sua Mão passa a ter +1 Carta.' },
+    { nome: 'Contar Cartas', desc: 'No início de cada combate, compre 1 Carta extra, mesmo acima do máximo. O excesso some no fim do combate.' },
+    { nome: 'Carta Curinga', desc: '1 vez por combate, jogue 1 Carta como se fosse do Naipe que quiser.' },
+    { nome: 'Mão Quente', desc: 'Quando acertar um ataque feito com Apostar, seu próximo ataque no mesmo turno ganha +2 no acerto.' },
+    { nome: 'Cara de Pôquer', desc: '+2 em Enganação e Intuição. Testes de Intuição feitos contra você têm desvantagem.' },
+    { nome: 'Dados Carregados', desc: '1 vez por turno, ao rolar o dano de um acerto, troque um dado que tirou 1 ou 2 por um 3.' },
+    { nome: 'Blefe Duplo', desc: 'Blefe de Ouro afeta até 2 alvos; cada um faz sua própria salvaguarda.' },
+    { nome: 'Fôlego de Jogador', desc: '1 vez por Descanso curto, como ação bônus e descartando 2 Cartas, recupere 1d8 + seu bônus de Intuição em PV.' }
+  ],
   Feiticeiro: [
     { nome: 'Ponto de Partida', desc: 'No início de cada combate, começa com 2 Pontos acesos: o da Afinidade e outro à sua escolha.' },
     { nome: 'Faísca Afiada', desc: 'A Faísca Inata usa o Dado de Surto do nível seguinte e seu alcance sobe para 18m.' },

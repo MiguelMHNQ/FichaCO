@@ -550,6 +550,25 @@ const CLASSES_PREVIEW = {
     armaduras: ['Leves'],
     especificacoes: 'CD de Cozinheiro: 8 + CS de Sobrevivência + Bônus de Classe. Você começa com 1 série de treino em Sobrevivência.',
     famosos: []
+  },
+  Apostador: {
+    desc: 'Você dá as cartas, aposta na própria sorte e transforma risco em vantagem. A Mão é seu recurso central e sua moeda.',
+    dadoVida: '1d8', dadoVidaNum: 8,
+    vidaBase: 8, vidaAtributo: 'Vigor',
+    vidaInicial: '8 + Vigor',
+    vidaNivel: '1d8 (ou 5) + Vigor',
+    energiaInicial: 'Sabedoria + Destreza',
+    energiaNivel: 'Bônus de classe + Sabedoria',
+    energiaAtributos: ['Sabedoria', 'Destreza'],
+    energiaNivelAtributo: 'Sabedoria',
+    constanciasFixas: ['Intuição', 'Prestidigitação'],
+    constanciasEscolha: ['Enganação', 'Lábia', 'Atuação', 'Percepção', 'Furtividade', 'Reflexo', 'Iniciativa', 'Pontaria'],
+    constanciasEscolhaQtd: 2,
+    conhecimento: ['Armas simples', 'Adagas', 'Floreto', 'Shuriken', 'Baralho, Uno, moedas, dados ou ossos podem ser usados como objeto de aposta'],
+    familiaridade: [],
+    armaduras: ['Leves'],
+    especificacoes: 'CD de Apostador: 8 + CS de Intuição + Bônus de Classe. Possui Aptidão em Intuição. Sua Mão começa com 3 Cartas nos níveis 1–4 e cresce até 6 nos níveis 15–20.',
+    famosos: []
   }
 };
 
@@ -757,6 +776,38 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Apostador: {
+    secoes: [
+      {
+        titulo: 'A MÃO',
+        tabela: [
+          ['Nível', 'Mão', 'Dado de Carta'],
+          ['1–4', '3 Cartas', '1d4'],
+          ['5–9', '4 Cartas', '1d6'],
+          ['10–14', '5 Cartas', '1d8'],
+          ['15–20', '6 Cartas', '1d10']
+        ],
+        texto: 'Os Naipes são Lâmina (dano), Escudo (defesa), Truque (controle) e Fortuna (rerrolagem). Sem objeto de aposta, role 1d4.'
+      },
+      {
+        titulo: 'JOGADAS',
+        lista: [
+          'Dupla: 2 Cartas do mesmo Naipe.',
+          'Trinca: 3 Cartas do mesmo Naipe; compra 1 Carta na hora.',
+          'Cobrir custa 1 Carta e anula o Risco indicado.',
+          'Uma jogada por turno; fora do turno, limite de 1 por rodada.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Roleta Russa — altas apostas, dano em risco e sobrevivência precarizada.',
+          'Trapaceiro — adivinhação, desarme da sorte e controle do inimigo.',
+          'Crupiê — distribui Cartas e arma jogadas coletivas para aliados.'
+        ]
+      }
+    ]
+  },
   Feiticeiro: {
     secoes: [
       {
