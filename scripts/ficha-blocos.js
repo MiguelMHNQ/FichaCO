@@ -268,7 +268,10 @@ function blocoHabilidadesFicha({info,bc}){
         : '';
       // A evolução mais recente alcançada define a faixa de custo, não o nível do personagem.
       const recursoEnergia=nomeEnergiaClasse();
-      const pe = nivelEvo && h.peEvolucao != null
+      const custoPraga = estado.nivel <= 4 ? 1 : estado.nivel <= 8 ? 2 : estado.nivel <= 12 ? 3 : estado.nivel <= 16 ? 4 : 5;
+      const pe = h.peEscalaPraga
+        ? custoPraga
+        : nivelEvo && h.peEvolucao != null
         ? h.peEvolucao
         : (h.pe != null ? h.pe : custoPE(nivelEvo || h.nivel));
       const podeUsar = h.acao !== 'Passiva' || h.ativavel === true;

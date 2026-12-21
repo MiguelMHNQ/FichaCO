@@ -684,6 +684,51 @@ HABILIDADES.Apostador = {
   }
 };
 
+HABILIDADES.Bruxo = {
+  base: [
+    { nome: 'Agulha', nivel: 1, pe: 0, uso: 'Ação Padrão', desc: 'Ação Padrão, alcance 12m, 1 criatura. Role 1d20 + Conjurar contra a CA. Acerto: 1 Dado de Praga + Sabedoria de dano perfurante e a agulha volta com 1 Vestígio. Erro: nada acontece. À mão, como ação de Movimento a 1,5m: role Prestidigitação contra a Percepção; sucesso pega o Vestígio sem ser notado e falha deixa o alvo perceber.', acao: 'Ação Padrão' },
+    { nome: 'Boneco', nivel: 1, pe: 1, uso: 'Amarrar: ação livre, 1 vez por turno', desc: 'Amarrar custa 1 PE e 1 Vestígio: a criatura fica Amarrada até o fim da cena. Ela sente um calafrio, mas não sabe quem fez. Os efeitos alcançam 36m sem precisar ver o alvo. Boneco: CA 12, PV 10 + seu nível; é destruído por dano e o laço acaba se você ficar Inconsciente. Limites: 1 Boneco nos níveis 1–4, 2 nos níveis 5–11 e 3 a partir do nível 12; ao passar do limite, o laço mais antigo se desfaz. Espetar é uma ação bônus que custa o Custo de Praga: a Amarrada faz Vontade; falha sofre 1 Dado de Praga necrótico, sucesso sofre metade.', acao: 'Livre / Bônus' },
+    { nome: 'Amarrações', nivel: 2, peEscalaPraga: true, uso: 'No lugar do Espetar', desc: 'Ação Bônus, custo da Praga, 1 Amarrada. A criatura faz Vontade; sucesso nada acontece. Falha, escolha: Pernas — deslocamento pela metade; Olhos — desvantagem no próximo teste de ataque; ou Braços — não pode usar Reação. O efeito dura até o início do seu próximo turno.', acao: 'Ação Bônus' },
+    { nome: 'Figa de Revide', nivel: 3, peEscalaPraga: true, uso: 'Reação', desc: 'Ação de Reação quando você ou um aliado a até 9m sofrer dano de uma criatura Amarrada. Reduza o dano em 1 Dado de Praga + Sabedoria, sem teste.', acao: 'Reação' },
+    { nome: 'Costura', nivel: 5, pe: 4, uso: '1 Costura por vez', desc: 'Ação Bônus, 4 PE. Requer 2 criaturas Amarradas. Costura seus dois Bonecos até o fim do combate ou de um dos laços. Quando uma sofrer dano de Espetar ou Alfinete Cravado, a outra sofre metade, sem salvaguarda. O dano repetido não volta para a primeira.', acao: 'Ação Bônus' },
+    { nome: 'Passar Adiante', nivel: 7, pe: 6, uso: 'Ação Padrão', desc: 'Ação Padrão, 6 PE, você ou aliado tocado e 1 Amarrada a até 36m. Escolha Sangrando, Envenenado, Cegueira, Surdez, Enfraquecido ou Amedrontado. A condição sai do aliado. A Amarrada faz Vontade; falha recebe a condição por 3 turnos a partir do zero, sucesso perde o mal no caminho.', acao: 'Ação Padrão' },
+    { nome: 'Praga', nivel: 9, pe: 8, uso: '1 vez por combate em cada criatura', desc: 'Ação Padrão, 8 PE. A Amarrada faz Vontade. Falha: escolha Azar (-2 em ataques e salvaguardas), Míngua (não recupera PV e fica Enfraquecido) ou Febre (1 Dado de Praga no início de cada turno dela). A Praga dura 3 turnos e ela pode repetir a salvaguarda no fim de cada turno para encerrá-la. Sucesso: sofre 1 Dado de Praga necrótico e nenhuma Praga.', acao: 'Ação Padrão' },
+    { nome: 'Roda de Agulhas', nivel: 12, pe: 10, uso: '1 vez por descanso curto', desc: 'Ação Padrão, 10 PE, todas as Amarradas a até 36m fazem Vontade. Falha: 6d6 necrótico e 1 Amarração à sua escolha. Sucesso: metade do dano e nenhuma Amarração.', acao: 'Ação Padrão' }
+  ],
+  caminhos: {
+    'Agulha': {
+      proficiencias: 'Dano direto, feridas persistentes e destruição de Bonecos',
+      habs: [
+        { nome: 'Ponto Certeiro', nivel: 6, desc: 'Passiva. 1 vez por turno, quando a Agulha acertar uma Amarrada, cause +1 Dado de Praga.', acao: 'Passiva' },
+        { nome: 'Alfinete Cravado', nivel: 9, pe: 8, uso: 'Ação livre', desc: 'Ação Livre, 8 PE, quando uma criatura falhar contra seu Espetar. No início dos próximos 3 turnos dela, ela sofre 1 Dado de Praga. Pode gastar a ação Padrão para arrancar o alfinete sem teste. Máximo de 1 por criatura.', acao: 'Ação Livre' },
+        { nome: 'Cera Quente', nivel: 13, pe: 12, desc: 'Ação Padrão, 12 PE. Derreta o Boneco e o laço acaba. O alvo faz Vontade; falha sofre 10d6 queimante e fica Caído, sucesso sofre metade e não cai.', acao: 'Ação Padrão' },
+        { nome: 'Ferida que Não Fecha', nivel: 17, desc: 'Passiva. O dano de Espetar, Alfinete Cravado e Cera Quente ignora Resistência e RD. Quem o sofre não recupera PV até o início do seu próximo turno.', acao: 'Passiva' },
+        { nome: 'Último Alfinete', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa, uma Amarrada faz Vontade. Falha: 12d10 necrótico; sucesso: metade. O Boneco se desfaz.', acao: 'Ação Completa' }
+      ]
+    },
+    'Nó': {
+      proficiencias: 'Controle de movimento, ataques e ações das criaturas Amarradas',
+      habs: [
+        { nome: 'Nó Cego', nivel: 6, pe: 2, desc: 'Ao Espetar, pague +2 PE para aplicar também 1 Amarração. É uma salvaguarda só: falhando, dano e Amarração; passando, metade do dano e nada mais.', acao: 'Passiva' },
+        { nome: 'Marionete', nivel: 9, pe: 8, uso: 'No lugar do Espetar', desc: 'Ação Bônus, 8 PE. A Amarrada faz Vontade. Falha: você a move até seu próprio deslocamento para onde quiser, sem colocá-la diretamente em queda ou fogo; isso provoca ataques de oportunidade. Sucesso: nada acontece.', acao: 'Ação Bônus' },
+        { nome: 'Braço Alheio', nivel: 13, pe: 12, desc: 'Reação, 12 PE, quando uma Amarrada declarar um ataque, antes do resultado. Ela faz Vontade; falha, você escolhe outro alvo dentro do alcance dela que não seja ela mesma; sucesso, o ataque segue normal.', acao: 'Reação' },
+        { nome: 'Nó na Garganta', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação Padrão, 16 PE. A Amarrada faz Vontade; falha fica Atordoada até o fim do próximo turno dela, sucesso perde a Reação até o seu próximo turno. Se o ND dela for maior que seu nível menos 2, ela rola com vantagem.', acao: 'Ação Padrão' },
+        { nome: 'Teatro de Fios', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa, 0 PE, dura 3 turnos. No início de cada turno, cada Amarrada a até 36m faz Vontade. Falha: você decide o movimento e o alvo da ação Padrão dela sem mandá-la se ferir. Sucesso: ela age normalmente naquele turno.', acao: 'Ação Completa' }
+      ]
+    },
+    'Patuá': {
+      proficiencias: 'Bonecos de guarda, recuperação e proteção para aliados',
+      habs: [
+        { nome: 'Boneco de Guarda', nivel: 6, pe: 0, uso: 'Sem contar no limite', desc: 'Passiva. Faça o Boneco de um aliado que entregue um Vestígio por vontade própria, sem PE e sem contar no limite. Protege 1 aliado, 2 a partir do nível 13. Com ação bônus e Custo de Praga, remende um protegido a até 36m: recupera 1 Dado de Praga + Sabedoria PV, 1 vez por rodada em cada aliado.', acao: 'Ação Bônus' },
+        { nome: 'Toma que é Teu', nivel: 9, pe: 8, desc: 'Reação, 8 PE, quando um protegido sofrer dano. Uma Amarrada a até 36m faz Vontade; falha, o aliado sofre metade e a outra metade vai para ela, sucesso, o aliado reduz o dano em 1 Dado de Praga e ela não sofre nada.', acao: 'Reação' },
+        { nome: 'Defumação', nivel: 13, pe: 12, uso: '1 vez por descanso curto', desc: 'Ação Padrão, 12 PE. Você e aliados a até 9m recuperam 3d8 + Sabedoria PV, perdem 1 condição leve (Cegueira, Surdez, Enfraquecido ou Desprevenido) e ganham +1 nas salvaguardas por 4 turnos.', acao: 'Ação Padrão' },
+        { nome: 'Corpo Fechado', nivel: 17, pe: 16, uso: '1 vez por descanso curto', desc: 'Ação Bônus, 16 PE, dura 4 turnos. Os 2 próximos ataques que acertarem um protegido vão para o Boneco: nenhum dano nem efeito. Não vale contra efeitos em área.', acao: 'Ação Bônus' },
+        { nome: 'Mal Nenhum', nivel: 20, uso: '1 vez por descanso longo', desc: 'Ação Completa, 0 PE, dura 3 turnos. Você e aliados a até 36m ganham RD 8 a todo dano. Na primeira vez que cada um cairia a 0 PV, fica com 1 PV.', acao: 'Ação Completa' }
+      ]
+    }
+  }
+};
+
 HABILIDADES.Ladino = {
   base: [
     { nome: 'Golpe Furtivo', nivel: 1, desc: 'Ao acertar ataque com arma Leve, de disparo ou arremesso contra criatura em Abertura, causa +1 Dado de Brecha do mesmo tipo da arma. Vale 1 vez por turno, inclusive contra-ataques. Em crítico, os dados contam como dados de dano da arma.', acao: 'Passiva', evo: 'O Dado de Brecha escala: 1d6 (1–4), 2d6 (5–8), 3d6 (9–12), 4d6 (13–16) e 5d6 (17–20).' },
@@ -769,6 +814,16 @@ const TALENTOS_GERAIS = [
 
 // ===== TALENTOS =====
 const TALENTOS = {
+  Bruxo: [
+    { nome: 'Bolso de Retalhos', desc: 'Você carrega até 10 Vestígios.' },
+    { nome: 'Agulha Comprida', desc: 'O alcance da Agulha sobe para 18m.' },
+    { nome: 'Ponto Firme', desc: 'O primeiro Amarrar de cada combate não custa PE.' },
+    { nome: 'Boneco Remendado', desc: 'Seus Bonecos ganham +3 de CA e +10 PV.' },
+    { nome: 'Dedos de Costureira', desc: 'Colher à mão vira ação bônus e recebe +3 no teste de Prestidigitação.' },
+    { nome: 'Olho Gordo', desc: 'Ao Amarrar, o mestre revela as resistências e a pior salvaguarda da criatura.' },
+    { nome: 'Mais um na Prateleira', desc: 'Seu limite de Bonecos aumenta em 1.' },
+    { nome: 'Praga que Pega', desc: '1 vez por combate, quando um alvo passar numa salvaguarda contra seu Boneco, ele rola de novo e fica com o segundo resultado.' }
+  ],
   Apostador: [
     { nome: 'Baralho Fundo', desc: 'Sua Mão passa a ter +1 Carta.' },
     { nome: 'Contar Cartas', desc: 'No início de cada combate, compre 1 Carta extra, mesmo acima do máximo. O excesso some no fim do combate.' },

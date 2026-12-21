@@ -569,6 +569,25 @@ const CLASSES_PREVIEW = {
     armaduras: ['Leves'],
     especificacoes: 'CD de Apostador: 8 + CS de Intuição + Bônus de Classe. Possui Aptidão em Intuição. Sua Mão começa com 3 Cartas nos níveis 1–4 e cresce até 6 nos níveis 15–20.',
     famosos: []
+  },
+  Bruxo: {
+    desc: 'Prende Vestígios em Bonecos e faz criaturas Amarradas sentir cada ferida, controle e proteção do vínculo.',
+    dadoVida: '1d8', dadoVidaNum: 8,
+    vidaBase: 8, vidaAtributo: 'Vigor',
+    vidaInicial: '8 + Vigor',
+    vidaNivel: '1d8 (ou 5) + Vigor',
+    energiaInicial: 'Sabedoria + Carisma',
+    energiaNivel: 'Bônus de classe + Sabedoria',
+    energiaAtributos: ['Sabedoria', 'Carisma'],
+    energiaNivelAtributo: 'Sabedoria',
+    constanciasFixas: ['Conjurar', 'Intuição'],
+    constanciasEscolha: ['Arcanismo', 'Natureza', 'Medicina', 'Enganação', 'Intimidação', 'Prestidigitação', 'Percepção', 'Vontade'],
+    constanciasEscolhaQtd: 2,
+    conhecimento: ['Armas simples'],
+    familiaridade: [],
+    armaduras: ['Leves'],
+    especificacoes: 'CD de Bruxo: 8 + CS de Conjurar + Bônus de Classe. Você usa o Dado de Praga para dano e efeitos. Vestígios: até 6, perdendo a força no fim do próximo Interlúdio. Caminhos: Agulha, Nó e Patuá.',
+    famosos: []
   }
 };
 
@@ -776,6 +795,39 @@ const RACAS = {
 
 // ===== INFORMAÇÕES EXTRAS POR CLASSE =====
 const CLASSES_INFO_EXTRA = {
+  Bruxo: {
+    secoes: [
+      {
+        titulo: 'DADO E CUSTO DE PRAGA',
+        tabela: [
+          ['Nível', 'Dado de Praga', 'Média', 'Custo'],
+          ['1–4', '1d6', '3,5', '1 PE'],
+          ['5–8', '2d6', '7', '2 PE'],
+          ['9–12', '3d6', '10,5', '3 PE'],
+          ['13–16', '4d6', '14', '4 PE'],
+          ['17–20', '5d6', '17,5', '5 PE']
+        ]
+      },
+      {
+        titulo: 'VESTÍGIOS E BONECOS',
+        texto: 'Vestígios são pedaços obtidos de uma criatura ou de objetos pessoais dela. Um Boneco prende o Vestígio e mantém a criatura Amarrada até o fim da cena, até o Boneco ser destruído ou até o Bruxo ficar Inconsciente.',
+        lista: [
+          'Alcance dos efeitos: 36m, sem precisar ver o alvo.',
+          'Boneco: CA 12 e PV iguais a 10 + seu nível.',
+          'Limite: 1 Boneco nos níveis 1–4, 2 nos níveis 5–11 e 3 a partir do nível 12.',
+          'Todo efeito hostil do Boneco permite uma salvaguarda.'
+        ]
+      },
+      {
+        titulo: 'CAMINHOS',
+        lista: [
+          'Agulha — dano direto, sangramentos persistentes e efeitos de ferida.',
+          'Nó — controle de movimento, ataques e ações da criatura Amarrada.',
+          'Patuá — proteção e cura para aliados guardados pelo Boneco.'
+        ]
+      }
+    ]
+  },
   Apostador: {
     secoes: [
       {
